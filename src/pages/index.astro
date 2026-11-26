@@ -1,0 +1,339 @@
+---
+import { getImage } from 'astro:assets';
+import {
+  CashUsdIcon,
+  GoogleMapsPinIcon,
+  PagoMovilIcon,
+  WhatsAppIcon,
+  ZelleIcon,
+} from '../components/BrandIcons';
+import CatalogApp from '../components/CatalogApp';
+import FloatingWhatsApp from '../components/FloatingWhatsApp';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import SeoHead, { type SeoFeaturedProduct } from '../components/SeoHead.astro';
+import type { CatalogProduct } from '../components/catalog-types';
+import {
+  BRAND,
+  CURRENCY_POLICY,
+  HOW_TO_BUY_SECTION,
+  TRUST_PILLARS,
+  buildGeneralWhatsAppMessage,
+  buildWhatsAppSendUrl,
+} from '../data/brand';
+import { BRANDS, CATEGORIES, PRODUCTS, getFeaturedProducts } from '../data/products';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteBase = Astro.site?.toString() ?? 'https://megabyte-mcbo.pages.dev';
+
+const catalogProducts: CatalogProduct[] = await Promise.all(
+  PRODUCTS.map(async (product) => {
+    const [cardImg, largeImg] = await Promise.all([
+      getImage({
+        src: product.image,
+        width: 640,
+        format: 'webp',
+        quality: 82,
+      }),
+      getImage({
+        src: product.image,
+        width: 1200,
+        format: 'webp',
+        quality: 85,
+      }),
+    ]);
+
+    const fallbackHeight = Math.round((product.image.height / product.image.width) * 640);
+
+    return {
+      id: product.id,
+      slug: product.slug,
+      name: product.name,
+      brand: product.brand,
+      category: product.category,
+      description: product.description,
+      specs: product.specs,
+      price: product.price,
+      inStock: product.inStock,
+      featured: product.featured,
+      imageSrc: cardImg.src,
+      imageLargeSrc: largeImg.src,
+      imageWidth: Number(cardImg.attributes.width ?? 640),
+      imageHeight: Number(cardImg.attributes.height ?? fallbackHeight),
+      imageAlt: `${product.name} — laptop disponible en MegaByte Maracaibo`,
+    };
+  })
+);
+
+const featuredProductIds = new Set(getFeaturedProducts().map((product) => product.id));
+const featuredCatalogProducts = catalogProducts.filter((product) =>
+  featuredProductIds.has(product.id)
+);
+
+const seoFeaturedProducts: SeoFeaturedProduct[] = featuredCatalogProducts.map((product) => ({
+  id: product.id,
+  slug: product.slug,
+  name: product.name,
+  brand: product.brand,
+  category: product.category,
+  description: product.description,
+  price: product.price,
+  inStock: product.inStock,
+  imageUrl: new URL(product.imageLargeSrc, siteBase).toString(),
+}));
+
+const preferredSpotlightOrder = [
+  'macbook-air-with-m2-modelo-a2681',
+  'acer-nitro-anv15-52',
+  'hp-elitebook-g1i-ai',
+  'hp-envy-x360-16-adoxxx',
+  'dell-latitude-7420',
+];
+const spotlightById = new Map(featuredCatalogProducts.map((product) => [product.id, product]));
+const heroSpotlightProducts: CatalogProduct[] = [];
+for (const id of preferredSpotlightOrder) {
+  const match = spotlightById.get(id);
+  if (match) heroSpotlightProducts.push(match);
+}
+for (const product of featuredCatalogProducts) {
+  if (heroSpotlightProducts.length >= 5) break;
+  if (!heroSpotlightProducts.some((item) => item.id === product.id)) {
+    heroSpotlightProducts.push(product);
+  }
+}
+
+const whatsappHref = buildWhatsAppSendUrl(buildGeneralWhatsAppMessage());
+const googleMapsHref =
+  'https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Gran+Bazar+Maracaibo';
+---
+
+<BaseLayout useCustomHeadSeo={true}>
+  <SeoHead slot="head" featuredProducts={seoFeaturedProducts} />
+
+  <Header slot="header" />
+
+  <main id="contenido-principal" class="flex-1">
+    <Hero featuredProducts={heroSpotlightProducts} totalCount={catalogProducts.length} />
+
+    <CatalogApp
+      client:load
+      products={catalogProducts}
+      categories={CATEGORIES}
+      brands={BRANDS}
+    />
+
+    <section
+      id="como-comprar"
+      aria-labelledby="como-comprar-heading"
+      class="scroll-mt-16 bg-surface-card border-t border-border-subtle py-12 sm:py-16"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-display font-bold uppercase tracking-wider text-brand-primary-deep">
+              {HOW_TO_BUY_SECTION.eyebrow}
+            </span>
+            <h2
+              id="como-comprar-heading"
+              class="mt-2.5 font-display text-2xl sm:text-3xl font-extrabold text-text-primary text-balance"
+            >
+              {HOW_TO_BUY_SECTION.heading}
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-text-secondary leading-relaxed text-pretty">
+              {HOW_TO_BUY_SECTION.subheading}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 pb-1 text-xs sm:text-sm">
+            <span class="inline-flex items-center gap-2 font-display font-bold text-text-primary">
+              <ZelleIcon variant="filled" className="h-6 w-6 shrink-0" />
+              <span>Zelle</span>
+            </span>
+            <span class="inline-flex items-center gap-2 font-display font-bold text-text-primary">
+              <PagoMovilIcon variant="filled" className="h-6 w-6 shrink-0" />
+              <span>Pago Móvil</span>
+              <span class="font-mono text-[11px] font-semibold text-brand-primary-deep bg-brand-soft px-1.5 py-0.5 rounded">
+                {CURRENCY_POLICY.rateReference}
+              </span>
+            </span>
+            <span class="inline-flex items-center gap-2 font-display font-bold text-text-primary">
+              <CashUsdIcon variant="filled" className="h-6 w-6 shrink-0" />
+              <span>Efectivo USD</span>
+            </span>
+          </div>
+        </div>
+
+        <ol class="mt-9 grid gap-7 sm:grid-cols-3 sm:gap-8">
+          {
+            HOW_TO_BUY_SECTION.steps.map((item) => (
+              <li class="border-t-2 border-brand-primary pt-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span
+                      class:list={[
+                        'inline-flex h-10 w-10 items-center justify-center rounded-lg shrink-0',
+                        item.step === 2
+                          ? 'bg-whatsapp-soft text-whatsapp-text'
+                          : 'bg-brand-soft text-brand-primary',
+                      ]}
+                      aria-hidden="true"
+                    >
+                      {item.step === 1 && (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="h-5 w-5"
+                        >
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.3-4.3" />
+                        </svg>
+                      )}
+                      {item.step === 2 && <WhatsAppIcon variant="mono" className="h-5 w-5" />}
+                      {item.step === 3 && (
+                        <GoogleMapsPinIcon variant="filled" className="h-5 w-5" />
+                      )}
+                    </span>
+
+                    <span class="font-mono text-xs font-bold tracking-wider text-brand-primary-deep bg-brand-soft px-2.5 py-1 rounded-md tabular-price">
+                      PASO 0{item.step}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-4 font-display text-base sm:text-lg font-bold text-text-primary">
+                    {item.title}
+                  </h3>
+                  <p class="mt-1.5 text-sm text-text-secondary leading-relaxed text-pretty">
+                    {item.description}
+                  </p>
+                </div>
+
+                {item.step === 1 && (
+                  <a
+                    href="#catalogo"
+                    class="group inline-flex items-center gap-1.5 min-h-11 text-sm font-display font-semibold text-brand-primary hover:text-brand-primary-hover"
+                  >
+                    <span>Ver catálogo completo</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-4 w-4 shrink-0 mb-icon-nudge"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                )}
+
+                {item.step === 2 && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center gap-2 min-h-11 text-sm font-display font-semibold text-whatsapp-text hover:text-whatsapp"
+                  >
+                    <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0 mb-icon-nudge" />
+                    <span>Escribir al {BRAND.contact.whatsappLocalDisplay}</span>
+                  </a>
+                )}
+
+                {item.step === 3 && (
+                  <a
+                    href={googleMapsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center gap-1.5 min-h-11 text-sm font-display font-semibold text-brand-primary hover:text-brand-primary-hover"
+                  >
+                    <span>Cómo llegar a Gran Bazar</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-4 w-4 shrink-0 mb-icon-nudge"
+                      aria-hidden="true"
+                    >
+                      <path d="M15 3h6v6" />
+                      <path d="M10 14 21 3" />
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    </svg>
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="mt-10 pt-9 border-t border-border-subtle grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            TRUST_PILLARS.map((pillar) => (
+              <div class="flex items-start gap-3">
+                <span
+                  class:list={[
+                    'inline-flex h-9 w-9 items-center justify-center rounded-lg shrink-0 mt-0.5',
+                    pillar.iconKey === 'message-circle'
+                      ? 'bg-whatsapp-soft text-whatsapp-text'
+                      : 'bg-surface-subtle text-brand-primary',
+                  ]}
+                  aria-hidden="true"
+                >
+                  {pillar.iconKey === 'shield-check' && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-4 w-4"
+                    >
+                      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  )}
+                  {pillar.iconKey === 'map-pin' && (
+                    <GoogleMapsPinIcon variant="filled" className="h-4 w-4" />
+                  )}
+                  {pillar.iconKey === 'wallet' && (
+                    <CashUsdIcon variant="filled" className="h-4 w-4" />
+                  )}
+                  {pillar.iconKey === 'message-circle' && (
+                    <WhatsAppIcon variant="mono" className="h-4 w-4" />
+                  )}
+                </span>
+
+                <div class="min-w-0">
+                  <h3 class="font-display text-sm sm:text-base font-bold text-text-primary">
+                    {pillar.title}
+                  </h3>
+                  <p class="mt-1 text-xs sm:text-sm text-text-muted leading-relaxed text-pretty">
+                    {pillar.description}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <FloatingWhatsApp client:idle />
+
+  <Footer slot="footer" />
+</BaseLayout>

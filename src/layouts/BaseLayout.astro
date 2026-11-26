@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { BRAND, SEO_METADATA } from '../data/brand';
+
+export interface Props {
+  /** Fallback document title (ignored when useCustomHeadSeo is true so SeoHead avoids duplicates). */
+  title?: string;
+  /** Fallback meta description (ignored when useCustomHeadSeo is true). */
+  description?: string;
+  /** Set true when injecting a dedicated <SeoHead slot="head" /> component that outputs <title> and <meta name="description">. */
+  useCustomHeadSeo?: boolean;
+  /** Wrap default <slot /> inside <main id="contenido-principal"> when using header/footer named slots. */
+  wrapMain?: boolean;
+  /** Optional extra classes appended to <body>. */
+  bodyClass?: string;
+  /** HTML lang attribute. Defaults to Venezuelan Spanish. */
+  lang?: string;
+}
+
+const {
+  title = SEO_METADATA.title,
+  description = SEO_METADATA.description,
+  useCustomHeadSeo = false,
+  wrapMain = false,
+  bodyClass = '',
+  lang = 'es-VE',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content={BRAND.colors.primary} />
+
+    {!useCustomHeadSeo && (
+      <>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+      </>
+    )}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
+
+    <slot name="head" />
+  </head>
+  <body
+    class:list={[
+      'min-h-dvh bg-bg-primary text-text-primary font-sans antialiased flex flex-col selection:bg-brand-soft selection:text-brand-primary-deep',
+      bodyClass,
+    ]}
+  >
+    <a href="#contenido-principal" class="skip-link">
+      Saltar al contenido principal
+    </a>
+
+    <slot name="header" />
+
+    {wrapMain ? (
+      <main id="contenido-principal" class="flex-1">
+        <slot />
+      </main>
+    ) : (
+      <slot />
+    )}
+
+    <slot name="footer" />
+  </body>
+</html>

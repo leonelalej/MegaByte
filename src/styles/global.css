@@ -1,0 +1,750 @@
+@import "tailwindcss";
+
+/*
+ * MegaByte Maracaibo — Design Tokens & Utility Contracts (v5.0 Electric Flagship)
+ * Anchored in MegaByte Cobalt Blue, deep obsidian hero/footer stage, cool catalog canvas,
+ * flat white product cards, and authentic WhatsApp / Zelle / Instagram / Pago Movil tokens.
+ * All exact hex/OKLCH values live exclusively on CSS custom-property declarations below.
+ */
+
+@theme {
+  /* 60% Cool Tech Catalog Canvas & Light Surface Tokens */
+  --color-bg-primary: #F4F7FB;
+  --color-surface-catalog: #F4F7FB;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-hover: #EAF0F7;
+
+  /* Hero & Flagship Footer Dark-Tech Surface Tokens */
+  --color-surface-hero: #071324;
+  --color-surface-hero-elevated: #0E1F3A;
+  --color-surface-hero-border: #1E3A5F;
+  --color-text-on-dark: #F8FAFC;
+  --color-text-on-dark-muted: #CBD5E1;
+
+  /* 30% Light-Canvas Ink & Structural Border Tokens */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-text-inverse: #FFFFFF;
+  --color-border-subtle: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-border-interactive: #94A3B8;
+
+  /* 10% MegaByte Brand Cobalt & Electric Tech Accents */
+  --color-brand-primary: #0071CA;
+  --color-brand-primary-hover: #005BA3;
+  --color-brand-primary-deep: #004B87;
+  --color-brand-soft: #EFF6FF;
+  --color-brand-border: #BFDBFE;
+  --color-brand-accent: #0369A1;
+  --color-brand-accent-soft: #E0F2FE;
+  --color-brand-electric: #38BDF8;
+  --color-brand-cobalt-glow: #0071CA;
+
+  /* WhatsApp Conversion (WCAG AA >= 5.02:1 with white text) & Official Emblem Tokens */
+  --color-whatsapp: #15803D;
+  --color-whatsapp-hover: #166534;
+  --color-whatsapp-soft: #DCFCE7;
+  --color-whatsapp-text: #166534;
+  --color-whatsapp-brand: #25D366;
+  --color-whatsapp-brand-dark: #128C7E;
+
+  /* Authentic Payment & Social Brand Tokens (Zelle + Instagram) */
+  --color-zelle: #6D1ED4;
+  --color-zelle-soft: #F3E8FF;
+  --color-ig-1: #F58529;
+  --color-ig-2: #DD2A7B;
+  --color-ig-3: #8134AF;
+  --color-ig-4: #515BD4;
+
+  /* Semantic Feedback Tokens */
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+  --color-warning: #B45309;
+  --color-warning-soft: #FEF3C7;
+
+  /* Typography Families (paired with calibrated metric-matched fallbacks for zero CLS) */
+  --font-display: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", ui-sans-serif, sans-serif;
+  --font-sans: "DM Sans", "DM Sans Fallback", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, monospace;
+  --font-mono--font-feature-settings: "tnum" 1, "zero" 1;
+
+  /* Radii (8pt harmonic scale) */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Elevation Tokens (strictly flat cards at rest; cobalt-tinted lift on fine hover; 1-ring depth on dark) */
+  --shadow-none: none;
+  --shadow-card-hover: 0 0 0 1px oklch(0.5451 0.1618 251.7 / 0.14), 0 12px 28px -8px oklch(0.5451 0.1618 251.7 / 0.18), 0 4px 10px -4px oklch(0.2077 0.0398 265.8 / 0.08);
+  --shadow-popover: 0 12px 28px -8px oklch(0.2077 0.0398 265.8 / 0.16), 0 4px 10px -4px oklch(0.2077 0.0398 265.8 / 0.08);
+  --shadow-modal: 0 24px 48px -12px oklch(0.2077 0.0398 265.8 / 0.22);
+  --shadow-hero-stage: 0 0 0 1px oklch(1 0 0 / 0.08), 0 24px 48px -12px oklch(0.11 0.03 255 / 0.65);
+  --shadow-wa-fab: 0 10px 26px -4px oklch(0.4479 0.1083 151.3 / 0.42), 0 4px 10px -2px oklch(0.2077 0.0398 265.8 / 0.18);
+
+  /* Motion Timing & Calibrated Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Metric-matched local fallbacks (prevents Cumulative Layout Shift during Google Font swap) */
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 104%;
+  ascent-override: 96%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 99%;
+  ascent-override: 99%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Consolas"), local("SFMono-Regular"), local("DejaVu Sans Mono"), local("Courier New");
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+/* Canonical semantic token aliases + surface meshes, shadows, spacing, motion & layer scale */
+:root {
+  color-scheme: light;
+
+  /* design-driven canonical semantic aliases */
+  --surface-base: var(--color-bg-primary);
+  --surface-catalog: var(--color-surface-catalog);
+  --surface-raised: var(--color-surface-card);
+  --surface-card: var(--color-surface-card);
+  --surface-overlay: var(--color-surface-subtle);
+  --surface-hero: var(--color-surface-hero);
+  --surface-hero-elevated: var(--color-surface-hero-elevated);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-on-dark: var(--color-text-on-dark);
+  --text-on-dark-muted: var(--color-text-on-dark-muted);
+  --border-subtle: var(--color-border-subtle);
+  --border-hero: var(--color-surface-hero-border);
+  --border-focus: var(--color-brand-primary);
+  --accent-primary: var(--color-brand-primary);
+  --accent-electric: var(--color-brand-electric);
+  --accent-foreground: var(--color-text-inverse);
+
+  /* Instagram SVG gradient convenience aliases */
+  --color-ig-start: var(--color-ig-1);
+  --color-ig-mid: var(--color-ig-2);
+  --color-ig-end: var(--color-ig-3);
+  --gradient-instagram: linear-gradient(135deg, var(--color-ig-1) 0%, var(--color-ig-2) 38%, var(--color-ig-3) 72%, var(--color-ig-4) 100%);
+
+  /* Hero & dark-tech surface CSS-only gradients and glass treatments */
+  --hero-stage-mesh: radial-gradient(920px circle at 84% 16%, oklch(0.5451 0.1618 251.7 / 0.36), transparent 58%), radial-gradient(640px circle at 10% 88%, oklch(0.76 0.14 230 / 0.18), transparent 55%), linear-gradient(155deg, var(--color-surface-hero) 0%, var(--color-surface-hero-elevated) 55%, var(--color-surface-hero) 100%);
+  --hero-tech-grid-image: radial-gradient(circle, oklch(1 0 0 / 0.12) 1px, transparent 1px), linear-gradient(to right, oklch(1 0 0 / 0.035) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 0.035) 1px, transparent 1px);
+  --hero-glass-bg: oklch(1 0 0 / 0.08);
+  --hero-glass-bg-hover: oklch(1 0 0 / 0.15);
+  --hero-glass-border: oklch(1 0 0 / 0.22);
+  --hero-glass-border-hover: oklch(0.76 0.14 230 / 0.60);
+  --hero-glass-glow: 0 0 0 1px oklch(0.76 0.14 230 / 0.28), 0 10px 24px -6px oklch(0.5451 0.1618 251.7 / 0.38);
+
+  /* Card accent & tactile CTA shadows */
+  --card-top-accent-gradient: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-electric) 100%);
+  --shadow-btn-primary: 0 1px 2px oklch(0.2077 0.0398 265.8 / 0.16), 0 4px 12px -2px oklch(0.5451 0.1618 251.7 / 0.28);
+  --shadow-btn-primary-hover: 0 2px 4px oklch(0.2077 0.0398 265.8 / 0.18), 0 8px 18px -4px oklch(0.5451 0.1618 251.7 / 0.36);
+  --shadow-btn-whatsapp: 0 1px 2px oklch(0.2077 0.0398 265.8 / 0.16), 0 4px 12px -2px oklch(0.5273 0.1371 150.1 / 0.28);
+  --shadow-btn-whatsapp-hover: 0 2px 4px oklch(0.2077 0.0398 265.8 / 0.18), 0 8px 18px -4px oklch(0.5273 0.1371 150.1 / 0.36);
+
+  /* 8pt spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Motion duration tokens */
+  --duration-instant: 75ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  /* Semantic z-index layers */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 1rem;
+    }
+  }
+}
+
+@layer components {
+  /* Keyboard skip link for WCAG 2.4.1 Bypass Blocks */
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: var(--space-4);
+    z-index: var(--z-toast);
+    transform: translateY(-200%);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* Tabular monospace utility for aligned USD/VES prices and numeric specs (use on span/data, never p) */
+  .tabular-price {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
+
+  /* Flagship Dark-Tech Hero Stage & Precision Hardware Grid */
+  .mb-hero-stage {
+    position: relative;
+    overflow: clip;
+    background-color: var(--color-surface-hero);
+    background-image: var(--hero-stage-mesh);
+    color: var(--color-text-on-dark);
+  }
+
+  .mb-hero-stage :focus-visible,
+  .mb-dark-surface :focus-visible {
+    outline: 2px solid var(--color-brand-electric);
+    outline-offset: 2px;
+  }
+
+  .mb-tech-grid {
+    background-image: var(--hero-tech-grid-image);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+
+  .mb-hero-stage.mb-tech-grid {
+    background-image: var(--hero-tech-grid-image), var(--hero-stage-mesh);
+    background-size: 28px 28px, 100% 100%;
+    background-position: -1px -1px, 0 0;
+  }
+
+  .mb-hero-panel {
+    background-color: var(--color-surface-hero-elevated);
+    border: 1px solid var(--color-surface-hero-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-hero-stage);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .mb-dark-surface {
+    background-color: var(--color-surface-hero);
+    color: var(--color-text-on-dark);
+  }
+
+  .mb-bg-instagram {
+    background-image: var(--gradient-instagram);
+    color: var(--color-text-inverse);
+  }
+
+  /*
+   * ZERO NESTED CARDS CONTRACT:
+   * Product cards are single flat white surfaces resting directly on --color-bg-primary.
+   * No outer bordered wrapper around the grid, no inner bordered boxes around price or specs.
+   */
+  .mb-flat-card {
+    position: relative;
+    background-color: var(--color-surface-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-none);
+    transition:
+      border-color var(--duration-normal) var(--ease-out),
+      box-shadow var(--duration-normal) var(--ease-out),
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  /* Crisp brand-cobalt top-edge accent reveal (pure compositor transform + opacity) */
+  .mb-flat-card::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background-image: var(--card-top-accent-gradient);
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    opacity: 0;
+    transform: scaleX(0.35);
+    transform-origin: center;
+    pointer-events: none;
+    z-index: 1;
+    transition:
+      opacity var(--duration-normal) var(--ease-out),
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  /* Guard against accidental nested card styling inside a product card */
+  .mb-flat-card .mb-flat-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .mb-flat-card .mb-flat-card::before {
+    display: none;
+  }
+
+  /* Subtle internal hairline divider permitted inside flat cards (never a nested box) */
+  .mb-flat-card-divider {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mb-flat-card:hover {
+      border-color: var(--color-brand-border);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .mb-flat-card:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  /* Interactive button primitives (44px+ touch targets, tactile shadow + lift + 0.97 press) */
+  .mb-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    box-shadow: var(--shadow-btn-primary);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-instant) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mb-btn-primary:hover {
+      background-color: var(--color-brand-primary-hover);
+      box-shadow: var(--shadow-btn-primary-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  .mb-btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .mb-btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-whatsapp);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    box-shadow: var(--shadow-btn-whatsapp);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-instant) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mb-btn-whatsapp:hover {
+      background-color: var(--color-whatsapp-hover);
+      box-shadow: var(--shadow-btn-whatsapp-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  .mb-btn-whatsapp:active {
+    transform: scale(0.97);
+  }
+
+  .mb-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface-card);
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-instant) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mb-btn-secondary:hover {
+      background-color: var(--color-surface-subtle);
+      border-color: var(--color-border-interactive);
+      transform: translateY(-1px);
+    }
+  }
+
+  .mb-btn-secondary:active {
+    transform: scale(0.97);
+  }
+
+  /* Translucent crisp dark-surface secondary button */
+  .mb-btn-hero-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hero-glass-border);
+    background-color: var(--hero-glass-bg);
+    color: var(--color-text-on-dark);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-instant) var(--ease-out);
+  }
+
+  .mb-btn-hero-glass:focus-visible {
+    outline: 2px solid var(--color-brand-electric);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mb-btn-hero-glass:hover {
+      background-color: var(--hero-glass-bg-hover);
+      border-color: var(--hero-glass-border-hover);
+      box-shadow: var(--hero-glass-glow);
+      transform: translateY(-1px);
+    }
+  }
+
+  .mb-btn-hero-glass:active {
+    transform: scale(0.97);
+  }
+
+  /* Smooth icon nudge helper on parent hover */
+  .mb-icon-nudge,
+  .mb-icon-nudge-y {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .mb-icon-nudge,
+    button:hover .mb-icon-nudge,
+    .group:hover .mb-icon-nudge {
+      transform: translateX(3px);
+    }
+
+    a:hover .mb-icon-nudge-y,
+    button:hover .mb-icon-nudge-y,
+    .group:hover .mb-icon-nudge-y {
+      transform: translateY(2px);
+    }
+  }
+
+  /* Floating WhatsApp FAB with gentle compositor pulse ring */
+  .mb-wa-fab {
+    position: fixed;
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: var(--z-dropdown);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 3.25rem;
+    min-height: 3.25rem;
+    padding: var(--space-3);
+    border-radius: var(--radius-full);
+    background-color: var(--color-whatsapp);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1;
+    box-shadow: var(--shadow-wa-fab);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .mb-wa-fab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--color-whatsapp-brand);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    animation: mb-wa-pulse 2.6s var(--ease-out) infinite;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mb-wa-fab:hover {
+      background-color: var(--color-whatsapp-hover);
+      transform: translateY(-2px) scale(1.03);
+    }
+  }
+
+  .mb-wa-fab:active {
+    transform: scale(0.96);
+  }
+
+  /* Pulsing live "Abierto / Disponible" status dot */
+  .mb-live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-whatsapp-brand);
+    flex-shrink: 0;
+  }
+
+  .mb-live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--color-whatsapp-brand);
+    opacity: 0.65;
+    pointer-events: none;
+    animation: mb-live-ping 2s var(--ease-out) infinite;
+  }
+
+  /* Optional smooth GPU brand marquee strip */
+  .mb-marquee-viewport {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mb-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: var(--space-8);
+    animation: mb-marquee 28s linear infinite;
+    will-change: transform;
+  }
+
+  .mb-marquee-viewport:hover .mb-marquee-track,
+  .mb-marquee-track:hover,
+  .mb-marquee-track:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes mb-wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes mb-live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes mb-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Global reduced-motion compliance (WCAG 2.3.3 & design-driven invariant) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mb-flat-card:hover,
+  .mb-btn-primary:hover,
+  .mb-btn-primary:active,
+  .mb-btn-whatsapp:hover,
+  .mb-btn-whatsapp:active,
+  .mb-btn-secondary:hover,
+  .mb-btn-secondary:active,
+  .mb-btn-hero-glass:hover,
+  .mb-btn-hero-glass:active,
+  .mb-wa-fab:hover,
+  .mb-wa-fab:active,
+  a:hover .mb-icon-nudge,
+  button:hover .mb-icon-nudge,
+  .group:hover .mb-icon-nudge,
+  a:hover .mb-icon-nudge-y,
+  button:hover .mb-icon-nudge-y,
+  .group:hover .mb-icon-nudge-y {
+    transform: none;
+  }
+
+  .mb-wa-fab::before,
+  .mb-live-dot::after {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .mb-marquee-track {
+    animation: none !important;
+    transform: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import {
+  BRAND,
+  HEADER_COPY,
+  buildGeneralWhatsAppMessage,
+  buildWhatsAppSendUrl,
+} from '../data/brand';
+import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
+
+const whatsappHref = buildWhatsAppSendUrl(buildGeneralWhatsAppMessage());
+---
+
+<header
+  id="top"
+  class="sticky top-0 z-20 h-16 bg-surface-card/95 backdrop-blur-md border-b border-border-subtle"
+>
+  <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+    <a
+      href="#top"
+      class="inline-flex items-center gap-2.5 min-w-0 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-brand-primary"
+      aria-label={`${BRAND.legalDisplayName} — Inicio`}
+    >
+      <Image
+        src={BRAND.logo}
+        alt={BRAND.logoAlt}
+        width={40}
+        height={40}
+        format="webp"
+        quality={90}
+        loading="eager"
+        class="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover shrink-0 ring-1 ring-brand-primary/15"
+      />
+      <span class="min-w-0">
+        <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-text-primary leading-none truncate">
+          {BRAND.name}
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-text-muted leading-none mt-1 truncate">
+          <span class="mb-live-dot" aria-hidden="true" />
+          <span>{BRAND.location.mall.replace('C.C. ', '')} · {BRAND.location.city}</span>
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label="Navegación principal" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <a
+        href="#catalogo"
+        class="hidden sm:inline-flex items-center justify-center min-h-11 px-3 rounded-md text-sm font-semibold text-text-secondary hover:text-brand-primary hover:bg-surface-subtle transition-[color,background-color,transform] duration-150 active:scale-[0.97]"
+      >
+        Catálogo
+      </a>
+
+      <a
+        href="#como-comprar"
+        class="hidden md:inline-flex items-center justify-center min-h-11 px-3 rounded-md text-sm font-semibold text-text-secondary hover:text-brand-primary hover:bg-surface-subtle transition-[color,background-color,transform] duration-150 active:scale-[0.97]"
+      >
+        Cómo comprar
+      </a>
+
+      <a
+        href="#tienda-maracaibo"
+        class="hidden md:inline-flex items-center justify-center min-h-11 px-3 rounded-md text-sm font-semibold text-text-secondary hover:text-brand-primary hover:bg-surface-subtle transition-[color,background-color,transform] duration-150 active:scale-[0.97]"
+      >
+        Tienda
+      </a>
+
+      <a
+        href={BRAND.instagram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Seguir a ${BRAND.instagram.handle} en Instagram`}
+        class="group inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-2.5 lg:px-3 rounded-md border border-border-subtle bg-surface-card text-sm font-semibold text-text-primary hover:bg-surface-subtle hover:border-border-interactive transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]"
+      >
+        <InstagramIcon
+          variant="gradient"
+          gradientId="header-ig-grad"
+          className="h-5 w-5 shrink-0"
+        />
+        <span class="hidden xl:inline">{BRAND.instagram.handle}</span>
+      </a>
+
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={HEADER_COPY.primaryCtaAriaLabel}
+        class="mb-btn-whatsapp group pl-3.5 pr-4 text-sm shrink-0"
+      >
+        <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0 mb-icon-nudge" />
+        <span>{HEADER_COPY.primaryCtaLabel}</span>
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import {
+  BRAND,
+  CURRENCY_POLICY,
+  FOOTER_COPY,
+  PAYMENT_METHODS,
+  buildGeneralWhatsAppMessage,
+  buildWhatsAppSendUrl,
+} from '../data/brand';
+import {
+  GoogleMapsPinIcon,
+  InstagramIcon,
+  PaymentMethodIcon,
+  WhatsAppIcon,
+} from './BrandIcons';
+
+const whatsappHref = buildWhatsAppSendUrl(buildGeneralWhatsAppMessage());
+const googleMapsHref =
+  'https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Gran+Bazar+Maracaibo';
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  id="tienda-maracaibo"
+  class="scroll-mt-16 bg-surface-hero mb-dark-surface text-text-on-dark border-t-2 border-brand-primary"
+>
+  <div id="tienda-pagos" class="scroll-mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <Image
+            src={BRAND.logo}
+            alt={BRAND.logoAlt}
+            width={48}
+            height={48}
+            format="webp"
+            quality={90}
+            loading="lazy"
+            class="h-12 w-12 rounded-lg object-cover shrink-0 ring-1 ring-surface-hero-border"
+          />
+          <div>
+            <h2 class="font-display text-lg font-bold text-text-on-dark leading-tight">
+              {FOOTER_COPY.aboutHeading}
+            </h2>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-text-on-dark-muted mt-1">
+              <span class="mb-live-dot" aria-hidden="true" />
+              <span>{BRAND.shortTagline}</span>
+            </span>
+          </div>
+        </div>
+
+        <p class="text-sm text-text-on-dark-muted leading-relaxed max-w-sm">
+          {FOOTER_COPY.aboutText}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mb-btn-whatsapp group pl-3.5 pr-4 text-sm"
+          >
+            <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0 mb-icon-nudge" />
+            <span>{FOOTER_COPY.whatsappCtaLabel}</span>
+          </a>
+
+          <a
+            href={BRAND.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={FOOTER_COPY.instagramCtaLabel}
+            class="mb-btn-hero-glass group pl-3.5 pr-4 text-sm"
+          >
+            <InstagramIcon
+              variant="gradient"
+              gradientId="footer-ig-grad"
+              className="h-4 w-4 shrink-0"
+            />
+            <span>{BRAND.instagram.handle}</span>
+            <span class="font-mono text-xs text-brand-electric tabular-price">8.7K+</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-4">
+        <h2 class="font-display text-base font-bold text-text-on-dark">
+          {FOOTER_COPY.locationHeading}
+        </h2>
+
+        <div class="space-y-3 text-sm text-text-on-dark-muted">
+          <div class="flex items-start gap-2.5">
+            <GoogleMapsPinIcon variant="filled" className="h-5 w-5 shrink-0 mt-0.5" />
+            <address class="not-italic leading-relaxed">
+              <span class="block font-semibold text-text-on-dark">
+                {BRAND.location.fullMallName} · {BRAND.location.level}
+              </span>
+              <span class="block text-text-on-dark-muted">{BRAND.location.units}</span>
+              <span class="block text-text-on-dark-muted">
+                {BRAND.location.city}, Edo. {BRAND.location.state}, {BRAND.location.country}
+              </span>
+              <a
+                href={googleMapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-1.5 min-h-11 mt-0.5 font-display text-xs sm:text-sm font-semibold text-brand-electric hover:underline"
+              >
+                <span>Ver ubicación en Google Maps</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-3.5 w-3.5 shrink-0 mb-icon-nudge"
+                  aria-hidden="true"
+                >
+                  <path d="M15 3h6v6" />
+                  <path d="M10 14 21 3" />
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
+              </a>
+            </address>
+          </div>
+
+          <div class="pt-3 border-t border-surface-hero-border space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-brand-electric">
+              Horario de atención
+            </span>
+            <dl class="space-y-1.5">
+              {
+                BRAND.schedule.rows.map((row) => (
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <dt class="text-text-on-dark-muted">{row.days}</dt>
+                    <dd>
+                      <span class="font-mono text-xs sm:text-sm font-semibold text-text-on-dark tabular-price">
+                        {row.hours}
+                      </span>
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <div class="pt-3 border-t border-surface-hero-border space-y-1.5">
+            {
+              BRAND.location.deliveryOptions.map((opt) => (
+                <p class="flex items-center gap-2 text-xs sm:text-sm text-text-on-dark-muted">
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-electric shrink-0" aria-hidden="true" />
+                  <span>{opt}</span>
+                </p>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-4">
+        <h2 class="font-display text-base font-bold text-text-on-dark">
+          {FOOTER_COPY.paymentsHeading}
+        </h2>
+
+        <ul class="divide-y divide-surface-hero-border">
+          {
+            PAYMENT_METHODS.map((method, idx) => (
+              <li class:list={[idx === 0 ? 'pb-3' : 'py-3', idx === PAYMENT_METHODS.length - 1 ? 'pb-0' : '']}>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-2.5 font-display text-sm font-bold text-text-on-dark">
+                    <PaymentMethodIcon
+                      code={method.code}
+                      variant="filled"
+                      className="h-6 w-6 shrink-0"
+                    />
+                    <span>{method.name}</span>
+                  </span>
+                  <span class="font-mono text-xs font-semibold text-brand-electric bg-surface-hero-elevated border border-surface-hero-border px-2 py-0.5 rounded-sm">
+                    {method.badge}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-text-on-dark-muted leading-snug">
+                  {method.description}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="pt-3 border-t border-surface-hero-border text-xs text-text-on-dark-muted leading-relaxed">
+          {CURRENCY_POLICY.priceNote}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-surface-hero-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-text-on-dark-muted">
+      <p>
+        © <span class="font-mono text-text-on-dark">{currentYear}</span> {FOOTER_COPY.copyrightName} · WhatsApp{' '}
+        <span class="font-mono text-brand-electric">{BRAND.contact.whatsappDisplay}</span>
+      </p>
+      <p>{FOOTER_COPY.bottomNote}</p>
+    </div>
+  </div>
+</footer>

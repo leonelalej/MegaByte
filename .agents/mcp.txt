@@ -1,0 +1,22 @@
+Instagram: 
+
+{
+    "mcpServers": {
+        "apify": {
+            "type": "http",
+            "url": "https://mcp.apify.com/?tools=fetch-actor-details,apify/instagram-api-scraper"
+        }
+    }
+}
+
+
+Facebook:
+
+{
+    "mcpServers": {
+        "apify": {
+            "type": "http",
+            "url": "https://mcp.apify.com/?tools=fetch-actor-details,apify/facebook-pages-scraper"
+        }
+    }
+}

@@ -1,0 +1,1230 @@
+{
+  "source": "WhatsApp Web catalog",
+  "exportedAt": "2026-11-26T18:19:41.048Z",
+  "business": {
+    "name": "Megabyte",
+    "description": "C.C GRAN BAZAR LOCALl 2419 y 2420 MCBO. Edo. Zulia",
+    "phone": null,
+    "logo": "logo.jpg"
+  },
+  "collections": [],
+  "options": {
+    "collectionsVisited": []
+  },
+  "counts": {
+    "items": 67,
+    "images": 67,
+    "withSeveralPhotos": 0,
+    "withoutCollection": 67,
+    "warnings": 0
+  },
+  "items": [
+    {
+      "id": "dell-pro-16pc16250",
+      "title": "Dell Pro 16PC16250",
+      "description": "💻 Procesador: Intel Core 3 100U\n🧠 Memoria RAM: 8 GB DDR5 GB\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel  Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-pro-16pc16250.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 398657,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-pro-16pc16250.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fdoxxx",
+      "title": "HP 15-FDOXXX",
+      "description": "💻 Procesador: Intel Core 5-120U \n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 512GB  SSD\n🎮 Tarjeta Gráfica: Intel Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 500.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fdoxxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 436343,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fdoxxx.jpg"
+      ]
+    },
+    {
+      "id": "acer-aspire-a315-24pt-tactil",
+      "title": "Acer Aspire A315-24PT  Táctil",
+      "description": "💻 Procesador: AMD Ryzen 5-7520U \n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (488MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 450.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-aspire-a315-24pt-tactil.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 433578,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-aspire-a315-24pt-tactil.jpg"
+      ]
+    },
+    {
+      "id": "hp-17-cn3xxx",
+      "title": "HP 17-CN3XXX",
+      "description": "💻 Procesador: Intel Core i3-N305 \n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 1TB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 450.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-17-cn3xxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 359445,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-17-cn3xxx.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-5420",
+      "title": "Dell Latitude 5420",
+      "description": "💻 Procesador: Intel Core i5-1135G7\n🧠 Memoria RAM: 16GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 350.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-5420.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 334590,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-5420.jpg"
+      ]
+    },
+    {
+      "id": "hp-envy-x360-16-adoxxx",
+      "title": "HP Envy x360 16-ADOXXX",
+      "description": "💻 Procesador: AMD Ryzen 5-8640HS \n🧠 Memoria RAM: 8GB DDR5\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon TM Graphics (382MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 500.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-envy-x360-16-adoxxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 339801,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-envy-x360-16-adoxxx.jpg"
+      ]
+    },
+    {
+      "id": "hp-255-g10-15-6inch",
+      "title": "HP 255 G10- 15.6Inch",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8GB DDR5\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon (TM) Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-255-g10-15-6inch.jpg",
+      "imageInfo": {
+        "width": 900,
+        "height": 1600,
+        "bytes": 292065,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-255-g10-15-6inch.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1-15iau7",
+      "title": "Lenovo Ideapad 1 15IAU7",
+      "description": "💻 Procesador: Intel Core i5-1235U \n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1-15iau7.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 456969,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1-15iau7.jpg"
+      ]
+    },
+    {
+      "id": "dell-vostro-14-3430",
+      "title": "Dell Vostro 14-3430",
+      "description": "💻 Procesador: Intel Core i5-1335U\n🧠 Memoria RAM: 8 GB\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-vostro-14-3430.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 489891,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-vostro-14-3430.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-dy5xxx",
+      "title": "HP 15-DY5XXX",
+      "description": "💻 Procesador: Intel Core i3-1215U\n🧠 Memoria RAM: 8GB DDR4\n💾 Almacenamiento: 128 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 270.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-dy5xxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 497937,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-dy5xxx.jpg"
+      ]
+    },
+    {
+      "id": "hp-255-g10",
+      "title": "HP 255 G10",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-255-g10.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 401520,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-255-g10.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fcoxxx",
+      "title": "HP 15-FCOXXX",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8 GB\n💾 Almacenamiento: 256 SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 320.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fcoxxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 371498,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fcoxxx.jpg"
+      ]
+    },
+    {
+      "id": "hp-omnibook3-15-fnoxxx",
+      "title": "HP OMNIBOOK3 15-FNOXXX",
+      "description": "💻 Procesador: AMD Ryzen AI 5 330W\n🧠 Memoria RAM: 16 GB DDR5\n💾 Almacenamiento: 256 SSD\n🎮 Tarjeta Gráfica: AMD Radeon 820M Graphics (512) \n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 700.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-omnibook3-15-fnoxxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 315345,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-omnibook3-15-fnoxxx.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1-15amn7-82vg",
+      "title": "Lenovo Ideapad 1-15AMN7/82VG",
+      "description": "💻 Procesador: AMD Ryzen 5-7520U\n🧠 Memoria RAM: 8 GB DDR5 \n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon 610M 2GB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 360.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1-15amn7-82vg.jpg",
+      "imageInfo": {
+        "width": 1156,
+        "height": 1600,
+        "bytes": 373174,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1-15amn7-82vg.jpg"
+      ]
+    },
+    {
+      "id": "msi-modern-15-b12mo",
+      "title": "MSI Modern 15-B12MO",
+      "description": "💻 Procesador: Intel Core i5-1235U \n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 480.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/msi-modern-15-b12mo.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 354818,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/msi-modern-15-b12mo.jpg"
+      ]
+    },
+    {
+      "id": "hp-envy-x360-15-cpoxxx",
+      "title": "HP Envy x360 15 CPOXXX",
+      "description": "💻 Procesador: AMD Ryzen 5-2500U\n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Vega 8 Graphics (2GB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 260.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-envy-x360-15-cpoxxx.jpg",
+      "imageInfo": {
+        "width": 810,
+        "height": 1080,
+        "bytes": 101563,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-envy-x360-15-cpoxxx.jpg"
+      ]
+    },
+    {
+      "id": "acer-aspire-a315-24pt",
+      "title": "Acer Aspire A315-24PT",
+      "description": "💻 Procesador:  AMD Ryzen 5-7520U \n🧠 Memoria RAM: 16 GB DDR5\n💾 Almacenamiento: 1TB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (488MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 550.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-aspire-a315-24pt.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 372957,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-aspire-a315-24pt.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-7420",
+      "title": "Dell Latitude 7420",
+      "description": "💻 Procesador: Intel Core i7- 1185G7\n🧠 Memoria RAM: 32 GB DDR4\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: Intel IrisXeGraphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 480.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-7420.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 357658,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-7420.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fcoxxx-2",
+      "title": "HP 15 - FCOXXX",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 128 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home\n👆Pantalla Táctil",
+      "price": "VES 300.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fcoxxx-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 398172,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fcoxxx-2.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-5520",
+      "title": "Dell Latitude 5520",
+      "description": "💻 Procesador: Intel Core i7-1185G7 \n🧠 Memoria RAM: 16 GB DDR4 GB\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 420.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-5520.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 367993,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-5520.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fcoxxx-3",
+      "title": "HP 15-FCOXXX",
+      "description": "💻 Procesador: AMD Ryzen 5-7520U\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 256 SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 390.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fcoxxx-3.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 386679,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fcoxxx-3.jpg"
+      ]
+    },
+    {
+      "id": "hp-255-g10-2",
+      "title": "HP 255 G10",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8GB DDR5\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon (TM) Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-255-g10-2.jpg",
+      "imageInfo": {
+        "width": 900,
+        "height": 1600,
+        "bytes": 326496,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-255-g10-2.jpg"
+      ]
+    },
+    {
+      "id": "hp-14-emoxxx",
+      "title": "HP 14 EMOXXX",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 4 GB DDR5\n💾 Almacenamiento: 128 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (231MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 220.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-14-emoxxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 373794,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-14-emoxxx.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-5420-2",
+      "title": "Dell Latitude 5420",
+      "description": "💻 Procesador: Intel Core i5-1135G7\n🧠 Memoria RAM: 16GB DDR4\n💾 Almacenamiento: 128 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 340.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-5420-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 419812,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-5420-2.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-3550",
+      "title": "Dell Latitude 3550",
+      "description": "💻 Procesador: Intel Core i3- 1315U\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 380.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-3550.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 326922,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-3550.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1i-82qd",
+      "title": "Lenovo Ideapad 1i-82QD",
+      "description": "💻 Procesador: Intel Core i3-1215U \n🧠 Memoria RAM: 8 GB DDR4 GB\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home\n👆 Pantalla Táctil",
+      "price": "VES 300.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1i-82qd.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 385891,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1i-82qd.jpg"
+      ]
+    },
+    {
+      "id": "dell-xps-13-9305",
+      "title": "Dell XPS 13-9305",
+      "description": "💻 Procesador: Intel Core i7-1165G7 \n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 440.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-xps-13-9305.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 397160,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-xps-13-9305.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-slim3-15ian8",
+      "title": "Lenovo Ideapad Slim3 - 15iAN8",
+      "description": "💻 Procesador: Intel Core i3-N305\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 320.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-slim3-15ian8.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 346462,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-slim3-15ian8.jpg"
+      ]
+    },
+    {
+      "id": "hp-255-g10-3",
+      "title": "HP 255 G10",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8 DDR5 GB\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics 486MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-255-g10-3.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 421911,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-255-g10-3.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1-15amn7",
+      "title": "Lenovo Ideapad 1-15AMN7",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8 DDR5 GB\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics 2GB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 320.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1-15amn7.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 460294,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1-15amn7.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-3420",
+      "title": "Dell Latitude 3420",
+      "description": "💻 Procesador: Intel Core i5-1145G7\n🧠 Memoria RAM: 16GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 340.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-3420.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 395947,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-3420.jpg"
+      ]
+    },
+    {
+      "id": "hp-elitebook-g1i-ai",
+      "title": "HP Elitebook G1i-Ai",
+      "description": "💻 Procesador: Intel Core Ultra7-255U\n🧠 Memoria RAM: 16GB DDR5\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Pro",
+      "price": "VES 620.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-elitebook-g1i-ai.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 333188,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-elitebook-g1i-ai.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fcoxxx-4",
+      "title": "HP 15-FCOXXX",
+      "description": "💻 Procesador: AMD Ryzen 5-7520U \n🧠 Memoria RAM: 16GB DDR5\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 450.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fcoxxx-4.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 325858,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fcoxxx-4.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-5520-2",
+      "title": "Dell Latitude 5520",
+      "description": "💻 Procesador: Intel Core i7-1185G7 \n🧠 Memoria RAM: 16 GB DDR4 GB\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 380.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-5520-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 366589,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-5520-2.jpg"
+      ]
+    },
+    {
+      "id": "hp-255-g10-4",
+      "title": "HP 255 G10",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8GB DDR5 \n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon(TM) Graphics 486MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-255-g10-4.jpg",
+      "imageInfo": {
+        "width": 900,
+        "height": 1600,
+        "bytes": 332514,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-255-g10-4.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-7420-2",
+      "title": "Dell Latitude 7420",
+      "description": "💻 Procesador: Intel Core i5-1145G7\n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 340.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-7420-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 399061,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-7420-2.jpg"
+      ]
+    },
+    {
+      "id": "dell-inspiron-15-3525",
+      "title": "Dell Inspiron 15- 3525",
+      "description": "💻 Procesador: AMD Ryzen 5-5625U\n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (496MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-inspiron-15-3525.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 370110,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-inspiron-15-3525.jpg"
+      ]
+    },
+    {
+      "id": "hp-omnibook5-16-agixxx",
+      "title": "HP OMNIBOOK5 16 AGIXXX",
+      "description": "💻 Procesador: AMD Ryzen AI 7-350W\n🧠 Memoria RAM: 16 GB DDR5\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics 860M  (2GB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 780.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-omnibook5-16-agixxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 410868,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-omnibook5-16-agixxx.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-5520-3",
+      "title": "Dell Latitude 5520",
+      "description": "💻 Procesador: i5-1135G7\n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 512 SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-5520-3.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 408038,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-5520-3.jpg"
+      ]
+    },
+    {
+      "id": "acer-nitro-anv15-52",
+      "title": "Acer Nitro ANV15-52",
+      "description": "💻 Procesador: Intel Core i5-13420H\n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB) GPU RTX 5050\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 950.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-nitro-anv15-52.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 373259,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-nitro-anv15-52.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fcoxxx-tactil",
+      "title": "HP 15-FCOXXX tactil",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics  (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fcoxxx-tactil.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 336562,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fcoxxx-tactil.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-83le",
+      "title": "Lenovo 83LE",
+      "description": "💻 Procesador: Intel N150\n🧠 Memoria RAM: 4 GB DDR5\n💾 Almacenamiento: 128GB SSD\n🎮 Tarjeta Gráfica: Intel  Graphics (128MB)\n🪟 Sistema Operativo: Windows 10 Home",
+      "price": "VES 180.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-83le.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 450748,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-83le.jpg"
+      ]
+    },
+    {
+      "id": "acer-aspire-3-a315-58",
+      "title": "Acer Aspire 3-A315-58",
+      "description": "💻 Procesador: Intel Core i3-1115G4\n🧠 Memoria RAM: 8 GB DDR4 GB\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 250.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-aspire-3-a315-58.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 457697,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-aspire-3-a315-58.jpg"
+      ]
+    },
+    {
+      "id": "acer-aspire-ag15-51p",
+      "title": "Acer Aspire AG15-51P",
+      "description": "💻 Procesador: Intel Core i5-1334U\n🧠 Memoria RAM: 8GB DDR4\n💾 Almacenamiento: 256 SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB) \n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-aspire-ag15-51p.jpg",
+      "imageInfo": {
+        "width": 900,
+        "height": 1600,
+        "bytes": 295559,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-aspire-ag15-51p.jpg"
+      ]
+    },
+    {
+      "id": "acer-nitro-gaming-an515-55",
+      "title": "Acer Nitro Gaming AN515-55",
+      "description": "💻 Procesador: Intel Core i5-10300H\n🧠 Memoria RAM: 16 GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: GPU GTX 1650 4GB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 520.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-nitro-gaming-an515-55.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 308631,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-nitro-gaming-an515-55.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-efixxx",
+      "title": "HP 15 EFIXXX",
+      "description": "💻 Procesador: AMD Ryzen 3-3250U\n🧠 Memoria RAM: 8 DDR4 GB\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics 2GB\n🪟 Sistema Operativo: Windows 11 Home\n👆Pantalla Táctil",
+      "price": "VES 250.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-efixxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 349536,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-efixxx.jpg"
+      ]
+    },
+    {
+      "id": "dell-15-dc15250",
+      "title": "Dell 15 DC15250",
+      "description": "💻 Procesador: Intel Core 3 100U\n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 420.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-15-dc15250.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 448553,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-15-dc15250.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-82qd",
+      "title": "Lenovo 82QD",
+      "description": "💻 Procesador: Intel Core i3- 1215U\n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home\n👆Pantalla Táctil",
+      "price": "VES 300.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-82qd.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 318495,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-82qd.jpg"
+      ]
+    },
+    {
+      "id": "microsoft-surface-3",
+      "title": "Microsoft Surface 3",
+      "description": "💻 Procesador: Intel Core i5- 1035G7\n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 128GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home\n👆Pantalla Táctil",
+      "price": "VES 240.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/microsoft-surface-3.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 372678,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/microsoft-surface-3.jpg"
+      ]
+    },
+    {
+      "id": "acer-nitro-nl16-71g",
+      "title": "Acer Nitro NL16-71G",
+      "description": "💻 Procesador: Intel Core i5-13420H\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: NVIDIA GeForce RTX 3050 (6GB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 730.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-nitro-nl16-71g.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 418704,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-nitro-nl16-71g.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1-15amn7-2",
+      "title": "Lenovo Ideapad 1-15AMN7",
+      "description": "💻 Procesador: AMD Ryzen 5-7520U \n🧠 Memoria RAM: 8GB DDR5\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD RadeonT 610M (2GB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 390.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1-15amn7-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 454590,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1-15amn7-2.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-7420-3",
+      "title": "Dell Latitude 7420",
+      "description": "💻 Procesador: Intel Core i5-1145G7\n🧠 Memoria RAM: 16GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 340.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-7420-3.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 518758,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-7420-3.jpg"
+      ]
+    },
+    {
+      "id": "hp-17-cn0xxx",
+      "title": "HP 17-CN0XXX",
+      "description": "💻 Procesador: Intel Core i3-1125G4\n🧠 Memoria RAM: 8GB DDR4\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: Intel(R) UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 300.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-17-cn0xxx.jpg",
+      "imageInfo": {
+        "width": 900,
+        "height": 1600,
+        "bytes": 297812,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-17-cn0xxx.jpg"
+      ]
+    },
+    {
+      "id": "dell-inspiron-14-5440",
+      "title": "Dell Inspiron 14-5440",
+      "description": "💻 Procesador: Intel Core i5-1334U \n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 450.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-inspiron-14-5440.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 524388,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-inspiron-14-5440.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-7410",
+      "title": "Dell Latitude 7410",
+      "description": "💻 Procesador: Intel Core i5-10310U\n🧠 Memoria RAM: 16GB DDR4\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 310.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-7410.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 357540,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-7410.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1-15iau7-2",
+      "title": "Lenovo Ideapad 1-15IAU7",
+      "description": "💻 Procesador: Intel Core i5-1235U \n🧠 Memoria RAM: 8 GB DDR4 GB\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1-15iau7-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 360606,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1-15iau7-2.jpg"
+      ]
+    },
+    {
+      "id": "hp-omnibook3-15-fnoxxx-2",
+      "title": "HP OMNIBOOK3 15 FNOXXX",
+      "description": "💻 Procesador: AMD Ryzen Ai5-340W\n🧠 Memoria RAM: 16 GB DDR5\n💾 Almacenamiento: 512 GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics 840M  (512MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 700.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-omnibook3-15-fnoxxx-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 371488,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-omnibook3-15-fnoxxx-2.jpg"
+      ]
+    },
+    {
+      "id": "lenovo-ideapad-1-14igl05",
+      "title": "Lenovo Ideapad 1-14IGL05",
+      "description": "💻 Procesador: Intel Celeron N4020\n🧠 Memoria RAM: 4 GB DDR4 GB\n💾 Almacenamiento: 64GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 120.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/lenovo-ideapad-1-14igl05.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 411502,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/lenovo-ideapad-1-14igl05.jpg"
+      ]
+    },
+    {
+      "id": "dell-latitude-3550-2",
+      "title": "Dell Latitude 3550",
+      "description": "💻 Procesador: Intel Core i5-1335U\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 256 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 400.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-latitude-3550-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 305561,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-latitude-3550-2.jpg"
+      ]
+    },
+    {
+      "id": "hp-15-fcoxxx-5",
+      "title": "HP 15-FCOXXX",
+      "description": "💻 Procesador: AMD Ryzen 3-7320U \n🧠 Memoria RAM: 8GB DDR5\n💾 Almacenamiento: 256GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 330.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-15-fcoxxx-5.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 349495,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-15-fcoxxx-5.jpg"
+      ]
+    },
+    {
+      "id": "macbook-air-with-m2-modelo-a2681",
+      "title": "MacBook Air With M2 MODELO A2681",
+      "description": "💻 Procesador: Apple M2\n🧠 Memoria RAM: 8 GB \n💾 Almacenamiento: 512 GB SSD\n🪟 Sistema Operativo: MacOS",
+      "price": "VES 700.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/macbook-air-with-m2-modelo-a2681.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 259098,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/macbook-air-with-m2-modelo-a2681.jpg"
+      ]
+    },
+    {
+      "id": "hp-17-cp3xxx",
+      "title": "HP 17-CP3XXX",
+      "description": "💻 Procesador: AMD Ryzen 5-7430U \n🧠 Memoria RAM: 8GB DDR4\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 390.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/hp-17-cp3xxx.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 424080,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/hp-17-cp3xxx.jpg"
+      ]
+    },
+    {
+      "id": "asus-vivobook-x1404va",
+      "title": "Asus VivoBook X1404VA",
+      "description": "💻 Procesador: Intel Core i3-1315U\n🧠 Memoria RAM: 8GB DDR4\n💾 Almacenamiento: 128GB SSD\n🎮 Tarjeta Gráfica: Intel(R) UHD Graphics (128MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 340.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/asus-vivobook-x1404va.jpg",
+      "imageInfo": {
+        "width": 900,
+        "height": 1600,
+        "bytes": 290079,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/asus-vivobook-x1404va.jpg"
+      ]
+    },
+    {
+      "id": "dell-gaming-g15-5515",
+      "title": "Dell Gaming G15-5515",
+      "description": "💻 Procesador: AMD Ryzen EDITION 7-5800H\n🧠 Memoria RAM: 8 GB DDR4\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: GPU RTX 3050Ti (4GB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 650.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-gaming-g15-5515.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 354896,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-gaming-g15-5515.jpg"
+      ]
+    },
+    {
+      "id": "dell-15-dc15255",
+      "title": "DELL 15 DC15255",
+      "description": "💻 Procesador: AMD Ryzen 5-7520\n🧠 Memoria RAM: 8 GB DDR5\n💾 Almacenamiento: 512GB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 430.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/dell-15-dc15255.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 516039,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/dell-15-dc15255.jpg"
+      ]
+    },
+    {
+      "id": "acer-aspire-a315-24pt-2",
+      "title": "Acer Aspire A315-24PT",
+      "description": "💻 Procesador: AMD Ryzen 5-7520U \n🧠 Memoria RAM: 16 GB DDR5\n💾 Almacenamiento: 1TB SSD\n🎮 Tarjeta Gráfica: AMD Radeon Graphics (489MB)\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 550.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/acer-aspire-a315-24pt-2.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 419271,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/acer-aspire-a315-24pt-2.jpg"
+      ]
+    },
+    {
+      "id": "asus-vivobook-x1404za",
+      "title": "Asus Vivobook X1404ZA",
+      "description": "💻 Procesador: Intel Core i3-1215U \n🧠 Memoria RAM: 8 GB DDR4 GB\n💾 Almacenamiento: 128 GB SSD\n🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB\n🪟 Sistema Operativo: Windows 11 Home",
+      "price": "VES 280.00",
+      "collection": null,
+      "collections": [],
+      "image": "images/asus-vivobook-x1404za.jpg",
+      "imageInfo": {
+        "width": 1200,
+        "height": 1600,
+        "bytes": 457067,
+        "type": "image/jpeg"
+      },
+      "images": [
+        "images/asus-vivobook-x1404za.jpg"
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,154 @@
+---
+import { BRAND, SEO_METADATA } from '../data/brand';
+
+export interface SeoFeaturedProduct {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string;
+  category: string;
+  description: string;
+  price: number;
+  inStock: boolean;
+  imageUrl: string;
+}
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImagePath?: string;
+  ogImageAlt?: string;
+  keywords?: readonly string[];
+  robots?: string;
+  featuredProducts?: readonly SeoFeaturedProduct[];
+}
+
+const {
+  title = SEO_METADATA.title,
+  description = SEO_METADATA.description,
+  canonicalUrl,
+  ogImagePath = '/og-image.png',
+  ogImageAlt = 'MegaByte Maracaibo — Catálogo de laptops nuevas y refurbished en C.C. Gran Bazar',
+  keywords = SEO_METADATA.keywords,
+  robots = SEO_METADATA.robots,
+  featuredProducts = [],
+} = Astro.props;
+
+const siteBase = Astro.site?.toString() ?? 'https://megabyte-mcbo.pages.dev';
+const normalizedSiteUrl = siteBase.replace(/\/+$/, '');
+const resolvedCanonicalUrl =
+  canonicalUrl ?? new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL(ogImagePath, siteBase).toString();
+const storeId = `${normalizedSiteUrl}/#store`;
+
+const storeEntity = {
+  '@type': ['Store', 'LocalBusiness'],
+  '@id': storeId,
+  name: BRAND.legalDisplayName,
+  alternateName: BRAND.name,
+  description,
+  url: normalizedSiteUrl,
+  image: ogImageUrl,
+  telephone: `+${BRAND.contact.whatsappPhone}`,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BRAND.location.shortAddress,
+    addressLocality: BRAND.location.city,
+    addressRegion: BRAND.location.state,
+    addressCountry: BRAND.location.countryCode,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 10.6427,
+    longitude: -71.6125,
+  },
+  areaServed: [...BRAND.location.areaServed],
+  openingHours: [...BRAND.schedule.schemaOpeningHours],
+  openingHoursSpecification: BRAND.schedule.openingHoursSpecification.map((spec) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: [...spec.dayOfWeek],
+    opens: spec.opens,
+    closes: spec.closes,
+  })),
+  sameAs: [BRAND.instagram.url],
+  paymentAccepted: 'Cash, Zelle, Pago Móvil',
+  currenciesAccepted: 'USD, VES',
+};
+
+const graph: Record<string, unknown>[] = [storeEntity];
+
+if (featuredProducts.length > 0) {
+  graph.push({
+    '@type': 'ItemList',
+    '@id': `${normalizedSiteUrl}/#lista-destacados`,
+    name: 'Laptops destacadas en MegaByte Maracaibo',
+    numberOfItems: featuredProducts.length,
+    itemListElement: featuredProducts.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.name,
+        brand: {
+          '@type': 'Brand',
+          name: product.brand,
+        },
+        category: product.category,
+        description: product.description,
+        sku: product.id,
+        image: product.imageUrl,
+        url: `${normalizedSiteUrl}/#catalogo`,
+        offers: {
+          '@type': 'Offer',
+          price: product.price,
+          priceCurrency: 'USD',
+          availability: product.inStock
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+          url: resolvedCanonicalUrl,
+          seller: {
+            '@type': 'Store',
+            '@id': storeId,
+            name: BRAND.legalDisplayName,
+          },
+        },
+      },
+    })),
+  });
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords.join(', ')} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={resolvedCanonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content={SEO_METADATA.ogType} />
+<meta property="og:locale" content={SEO_METADATA.locale} />
+<meta property="og:site_name" content={SEO_METADATA.siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={resolvedCanonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

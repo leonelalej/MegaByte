@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.jpg">
+<title>Megabyte — catálogo</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#16181d;--muted:#667085;--line:#e3e6ea;--accent:#0b8a6f;--chip:#e9ecef}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1215;--card:#191d22;--text:#e8eaed;--muted:#98a2b3;--line:#2a3038;--accent:#3cc6a4;--chip:#252b32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+header h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+.brand{display:flex;align-items:center;gap:14px;margin:0 0 6px}.brand h1{margin:0}
+.logo{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--chip)}
+.phone{margin:0 0 8px}.phone a{color:var(--accent);text-decoration:none;font-weight:600}.phone a:hover{text-decoration:underline}
+.bio{margin:0 0 10px;color:var(--muted);white-space:pre-line;max-width:70ch}
+.meta{margin:0;color:var(--muted);font-size:13px}
+.bar{position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 0;margin:16px 0 8px;border-bottom:1px solid var(--line)}
+.bar input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.bar input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+nav a{padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--text);text-decoration:none;font-size:13px}
+nav a:hover{background:var(--accent);color:#fff}
+nav a span,h2 span{color:var(--muted);font-weight:400}
+nav a:hover span{color:inherit}
+section{scroll-margin-top:120px}
+h2{margin:28px 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ph{aspect-ratio:1;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.ph{position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .n{position:absolute;inset-inline-end:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.thumbs{display:flex;gap:4px;padding:6px 6px 0;overflow-x:auto;scrollbar-width:thin}
+.thumbs a{flex:none;width:40px;height:40px;border-radius:6px;overflow:hidden;border:2px solid transparent;background:var(--chip)}
+.thumbs a.on{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{margin:0;font-size:15px;line-height:1.3}
+.price{font-weight:600;color:var(--accent)}
+.price.none{color:var(--muted);font-weight:400;font-size:13px}
+.desc{margin:0;color:var(--muted);font-size:13px;white-space:pre-line}
+.tech{margin-top:auto;padding-top:6px;color:var(--muted);font-size:11px;opacity:.8;word-break:break-all}
+.empty{color:var(--muted)}
+details{margin-top:36px;color:var(--muted);font-size:13px}
+.site{margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px}.site a{color:var(--muted)}.site a:hover{color:var(--accent)}
+details ul{padding-inline-start:20px}
+html[dir=rtl] [dir=auto]{text-align:right} /* Latin names on an Arabic page: aligned like the page */
+.meta bdi{white-space:nowrap}
+@media (max-width:600px){.wrap{padding-top:16px}header h1{font-size:22px}.logo{width:48px;height:48px}.brand{gap:12px}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}nav::-webkit-scrollbar{display:none}nav a{flex:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:8px 10px 10px}.body h3{font-size:14px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><img class="logo" src="logo.jpg" alt=""><h1 dir="auto">Megabyte</h1></div><p class="bio" dir="auto">C.C GRAN BAZAR LOCALl 2419 y 2420 MCBO. Edo. Zulia</p><p class="meta">67 productos · 67 imágenes · 0 colecciones · 67 sin colección · exportado el <bdi>2026-11-26</bdi> desde WhatsApp</p></header>
+<div class="bar"><input id="q" type="search" placeholder="Buscar productos…" aria-label="Buscar productos"></div>
+<section id="s1"><h2 dir="auto">Productos <span>67</span></h2><div class="grid"><article class="card" data-q="dell pro 16pc16250 💻 procesador: intel core 3 100u
+🧠 memoria ram: 8 gb ddr5 gb
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel  graphics 128mb
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/dell-pro-16pc16250.jpg" alt="Dell Pro 16PC16250" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Pro 16PC16250</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core 3 100U
+🧠 Memoria RAM: 8 GB DDR5 GB
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel  Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-pro-16pc16250 · 1200×1600</div></div></article><article class="card" data-q="hp 15-fdoxxx 💻 procesador: intel core 5-120u 
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 512gb  ssd
+🎮 tarjeta gráfica: intel graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 500.00"><div class="ph"><img src="images/hp-15-fdoxxx.jpg" alt="HP 15-FDOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-FDOXXX</h3><div class="price" dir="auto">VES 500.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core 5-120U 
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 512GB  SSD
+🎮 Tarjeta Gráfica: Intel Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-fdoxxx · 1200×1600</div></div></article><article class="card" data-q="acer aspire a315-24pt  táctil 💻 procesador: amd ryzen 5-7520u 
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (488mb)
+🪟 sistema operativo: windows 11 home ves 450.00"><div class="ph"><img src="images/acer-aspire-a315-24pt-tactil.jpg" alt="Acer Aspire A315-24PT  Táctil" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Aspire A315-24PT  Táctil</h3><div class="price" dir="auto">VES 450.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520U 
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (488MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-aspire-a315-24pt-tactil · 1200×1600</div></div></article><article class="card" data-q="hp 17-cn3xxx 💻 procesador: intel core i3-n305 
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 1tb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 450.00"><div class="ph"><img src="images/hp-17-cn3xxx.jpg" alt="HP 17-CN3XXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 17-CN3XXX</h3><div class="price" dir="auto">VES 450.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-N305 
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 1TB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-17-cn3xxx · 1200×1600</div></div></article><article class="card" data-q="dell latitude 5420 💻 procesador: intel core i5-1135g7
+🧠 memoria ram: 16gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 350.00"><div class="ph"><img src="images/dell-latitude-5420.jpg" alt="Dell Latitude 5420" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 5420</h3><div class="price" dir="auto">VES 350.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1135G7
+🧠 Memoria RAM: 16GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-5420 · 1200×1600</div></div></article><article class="card" data-q="hp envy x360 16-adoxxx 💻 procesador: amd ryzen 5-8640hs 
+🧠 memoria ram: 8gb ddr5
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: amd radeon tm graphics (382mb)
+🪟 sistema operativo: windows 11 home ves 500.00"><div class="ph"><img src="images/hp-envy-x360-16-adoxxx.jpg" alt="HP Envy x360 16-ADOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP Envy x360 16-ADOXXX</h3><div class="price" dir="auto">VES 500.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-8640HS 
+🧠 Memoria RAM: 8GB DDR5
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon TM Graphics (382MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-envy-x360-16-adoxxx · 1200×1600</div></div></article><article class="card" data-q="hp 255 g10- 15.6inch 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8gb ddr5
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon (tm) graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-255-g10-15-6inch.jpg" alt="HP 255 G10- 15.6Inch" loading="lazy"></div><div class="body"><h3 dir="auto">HP 255 G10- 15.6Inch</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8GB DDR5
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon (TM) Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-255-g10-15-6inch · 900×1600</div></div></article><article class="card" data-q="lenovo ideapad 1 15iau7 💻 procesador: intel core i5-1235u 
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/lenovo-ideapad-1-15iau7.jpg" alt="Lenovo Ideapad 1 15IAU7" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1 15IAU7</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1235U 
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-1-15iau7 · 1200×1600</div></div></article><article class="card" data-q="dell vostro 14-3430 💻 procesador: intel core i5-1335u
+🧠 memoria ram: 8 gb
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/dell-vostro-14-3430.jpg" alt="Dell Vostro 14-3430" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Vostro 14-3430</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1335U
+🧠 Memoria RAM: 8 GB
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-vostro-14-3430 · 1200×1600</div></div></article><article class="card" data-q="hp 15-dy5xxx 💻 procesador: intel core i3-1215u
+🧠 memoria ram: 8gb ddr4
+💾 almacenamiento: 128 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 270.00"><div class="ph"><img src="images/hp-15-dy5xxx.jpg" alt="HP 15-DY5XXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-DY5XXX</h3><div class="price" dir="auto">VES 270.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-1215U
+🧠 Memoria RAM: 8GB DDR4
+💾 Almacenamiento: 128 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-dy5xxx · 1200×1600</div></div></article><article class="card" data-q="hp 255 g10 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-255-g10.jpg" alt="HP 255 G10" loading="lazy"></div><div class="body"><h3 dir="auto">HP 255 G10</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-255-g10 · 1200×1600</div></div></article><article class="card" data-q="hp 15-fcoxxx 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8 gb
+💾 almacenamiento: 256 ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 320.00"><div class="ph"><img src="images/hp-15-fcoxxx.jpg" alt="HP 15-FCOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-FCOXXX</h3><div class="price" dir="auto">VES 320.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8 GB
+💾 Almacenamiento: 256 SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-fcoxxx · 1200×1600</div></div></article><article class="card" data-q="hp omnibook3 15-fnoxxx 💻 procesador: amd ryzen ai 5 330w
+🧠 memoria ram: 16 gb ddr5
+💾 almacenamiento: 256 ssd
+🎮 tarjeta gráfica: amd radeon 820m graphics (512) 
+🪟 sistema operativo: windows 11 home ves 700.00"><div class="ph"><img src="images/hp-omnibook3-15-fnoxxx.jpg" alt="HP OMNIBOOK3 15-FNOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP OMNIBOOK3 15-FNOXXX</h3><div class="price" dir="auto">VES 700.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen AI 5 330W
+🧠 Memoria RAM: 16 GB DDR5
+💾 Almacenamiento: 256 SSD
+🎮 Tarjeta Gráfica: AMD Radeon 820M Graphics (512) 
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-omnibook3-15-fnoxxx · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad 1-15amn7/82vg 💻 procesador: amd ryzen 5-7520u
+🧠 memoria ram: 8 gb ddr5 
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon 610m 2gb
+🪟 sistema operativo: windows 11 home ves 360.00"><div class="ph"><img src="images/lenovo-ideapad-1-15amn7-82vg.jpg" alt="Lenovo Ideapad 1-15AMN7/82VG" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1-15AMN7/82VG</h3><div class="price" dir="auto">VES 360.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520U
+🧠 Memoria RAM: 8 GB DDR5 
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon 610M 2GB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-1-15amn7-82vg · 1156×1600</div></div></article><article class="card" data-q="msi modern 15-b12mo 💻 procesador: intel core i5-1235u 
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 480.00"><div class="ph"><img src="images/msi-modern-15-b12mo.jpg" alt="MSI Modern 15-B12MO" loading="lazy"></div><div class="body"><h3 dir="auto">MSI Modern 15-B12MO</h3><div class="price" dir="auto">VES 480.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1235U 
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">msi-modern-15-b12mo · 1200×1600</div></div></article><article class="card" data-q="hp envy x360 15 cpoxxx 💻 procesador: amd ryzen 5-2500u
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: amd radeon vega 8 graphics (2gb)
+🪟 sistema operativo: windows 11 home ves 260.00"><div class="ph"><img src="images/hp-envy-x360-15-cpoxxx.jpg" alt="HP Envy x360 15 CPOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP Envy x360 15 CPOXXX</h3><div class="price" dir="auto">VES 260.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-2500U
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Vega 8 Graphics (2GB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-envy-x360-15-cpoxxx · 810×1080</div></div></article><article class="card" data-q="acer aspire a315-24pt 💻 procesador:  amd ryzen 5-7520u 
+🧠 memoria ram: 16 gb ddr5
+💾 almacenamiento: 1tb ssd
+🎮 tarjeta gráfica: amd radeon graphics (488mb)
+🪟 sistema operativo: windows 11 home ves 550.00"><div class="ph"><img src="images/acer-aspire-a315-24pt.jpg" alt="Acer Aspire A315-24PT" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Aspire A315-24PT</h3><div class="price" dir="auto">VES 550.00</div><p class="desc" dir="auto">💻 Procesador:  AMD Ryzen 5-7520U 
+🧠 Memoria RAM: 16 GB DDR5
+💾 Almacenamiento: 1TB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (488MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-aspire-a315-24pt · 1200×1600</div></div></article><article class="card" data-q="dell latitude 7420 💻 procesador: intel core i7- 1185g7
+🧠 memoria ram: 32 gb ddr4
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: intel irisxegraphics (128mb)
+🪟 sistema operativo: windows 11 home ves 480.00"><div class="ph"><img src="images/dell-latitude-7420.jpg" alt="Dell Latitude 7420" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 7420</h3><div class="price" dir="auto">VES 480.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i7- 1185G7
+🧠 Memoria RAM: 32 GB DDR4
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: Intel IrisXeGraphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-7420 · 1200×1600</div></div></article><article class="card" data-q="hp 15 - fcoxxx 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 128 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home
+👆pantalla táctil ves 300.00"><div class="ph"><img src="images/hp-15-fcoxxx-2.jpg" alt="HP 15 - FCOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15 - FCOXXX</h3><div class="price" dir="auto">VES 300.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 128 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home
+👆Pantalla Táctil</p><div class="tech">hp-15-fcoxxx-2 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 5520 💻 procesador: intel core i7-1185g7 
+🧠 memoria ram: 16 gb ddr4 gb
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics 128mb
+🪟 sistema operativo: windows 11 home ves 420.00"><div class="ph"><img src="images/dell-latitude-5520.jpg" alt="Dell Latitude 5520" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 5520</h3><div class="price" dir="auto">VES 420.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i7-1185G7 
+🧠 Memoria RAM: 16 GB DDR4 GB
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-5520 · 1200×1600</div></div></article><article class="card" data-q="hp 15-fcoxxx 💻 procesador: amd ryzen 5-7520u
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 256 ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 390.00"><div class="ph"><img src="images/hp-15-fcoxxx-3.jpg" alt="HP 15-FCOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-FCOXXX</h3><div class="price" dir="auto">VES 390.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520U
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 256 SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-fcoxxx-3 · 1200×1600</div></div></article><article class="card" data-q="hp 255 g10 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8gb ddr5
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon (tm) graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-255-g10-2.jpg" alt="HP 255 G10" loading="lazy"></div><div class="body"><h3 dir="auto">HP 255 G10</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8GB DDR5
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon (TM) Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-255-g10-2 · 900×1600</div></div></article><article class="card" data-q="hp 14 emoxxx 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 4 gb ddr5
+💾 almacenamiento: 128 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (231mb)
+🪟 sistema operativo: windows 11 home ves 220.00"><div class="ph"><img src="images/hp-14-emoxxx.jpg" alt="HP 14 EMOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 14 EMOXXX</h3><div class="price" dir="auto">VES 220.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 4 GB DDR5
+💾 Almacenamiento: 128 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (231MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-14-emoxxx · 1200×1600</div></div></article><article class="card" data-q="dell latitude 5420 💻 procesador: intel core i5-1135g7
+🧠 memoria ram: 16gb ddr4
+💾 almacenamiento: 128 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 340.00"><div class="ph"><img src="images/dell-latitude-5420-2.jpg" alt="Dell Latitude 5420" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 5420</h3><div class="price" dir="auto">VES 340.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1135G7
+🧠 Memoria RAM: 16GB DDR4
+💾 Almacenamiento: 128 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-5420-2 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 3550 💻 procesador: intel core i3- 1315u
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 380.00"><div class="ph"><img src="images/dell-latitude-3550.jpg" alt="Dell Latitude 3550" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 3550</h3><div class="price" dir="auto">VES 380.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3- 1315U
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-3550 · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad 1i-82qd 💻 procesador: intel core i3-1215u 
+🧠 memoria ram: 8 gb ddr4 gb
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics 128mb
+🪟 sistema operativo: windows 11 home
+👆 pantalla táctil ves 300.00"><div class="ph"><img src="images/lenovo-ideapad-1i-82qd.jpg" alt="Lenovo Ideapad 1i-82QD" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1i-82QD</h3><div class="price" dir="auto">VES 300.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-1215U 
+🧠 Memoria RAM: 8 GB DDR4 GB
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home
+👆 Pantalla Táctil</p><div class="tech">lenovo-ideapad-1i-82qd · 1200×1600</div></div></article><article class="card" data-q="dell xps 13-9305 💻 procesador: intel core i7-1165g7 
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 440.00"><div class="ph"><img src="images/dell-xps-13-9305.jpg" alt="Dell XPS 13-9305" loading="lazy"></div><div class="body"><h3 dir="auto">Dell XPS 13-9305</h3><div class="price" dir="auto">VES 440.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i7-1165G7 
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-xps-13-9305 · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad slim3 - 15ian8 💻 procesador: intel core i3-n305
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 320.00"><div class="ph"><img src="images/lenovo-ideapad-slim3-15ian8.jpg" alt="Lenovo Ideapad Slim3 - 15iAN8" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad Slim3 - 15iAN8</h3><div class="price" dir="auto">VES 320.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-N305
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-slim3-15ian8 · 1200×1600</div></div></article><article class="card" data-q="hp 255 g10 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8 ddr5 gb
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon graphics 486mb
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-255-g10-3.jpg" alt="HP 255 G10" loading="lazy"></div><div class="body"><h3 dir="auto">HP 255 G10</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8 DDR5 GB
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics 486MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-255-g10-3 · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad 1-15amn7 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8 ddr5 gb
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon graphics 2gb
+🪟 sistema operativo: windows 11 home ves 320.00"><div class="ph"><img src="images/lenovo-ideapad-1-15amn7.jpg" alt="Lenovo Ideapad 1-15AMN7" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1-15AMN7</h3><div class="price" dir="auto">VES 320.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8 DDR5 GB
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics 2GB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-1-15amn7 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 3420 💻 procesador: intel core i5-1145g7
+🧠 memoria ram: 16gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 340.00"><div class="ph"><img src="images/dell-latitude-3420.jpg" alt="Dell Latitude 3420" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 3420</h3><div class="price" dir="auto">VES 340.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1145G7
+🧠 Memoria RAM: 16GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-3420 · 1200×1600</div></div></article><article class="card" data-q="hp elitebook g1i-ai 💻 procesador: intel core ultra7-255u
+🧠 memoria ram: 16gb ddr5
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel graphics (128mb)
+🪟 sistema operativo: windows 11 pro ves 620.00"><div class="ph"><img src="images/hp-elitebook-g1i-ai.jpg" alt="HP Elitebook G1i-Ai" loading="lazy"></div><div class="body"><h3 dir="auto">HP Elitebook G1i-Ai</h3><div class="price" dir="auto">VES 620.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core Ultra7-255U
+🧠 Memoria RAM: 16GB DDR5
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Pro</p><div class="tech">hp-elitebook-g1i-ai · 1200×1600</div></div></article><article class="card" data-q="hp 15-fcoxxx 💻 procesador: amd ryzen 5-7520u 
+🧠 memoria ram: 16gb ddr5
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 450.00"><div class="ph"><img src="images/hp-15-fcoxxx-4.jpg" alt="HP 15-FCOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-FCOXXX</h3><div class="price" dir="auto">VES 450.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520U 
+🧠 Memoria RAM: 16GB DDR5
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-fcoxxx-4 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 5520 💻 procesador: intel core i7-1185g7 
+🧠 memoria ram: 16 gb ddr4 gb
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics 128mb
+🪟 sistema operativo: windows 11 home ves 380.00"><div class="ph"><img src="images/dell-latitude-5520-2.jpg" alt="Dell Latitude 5520" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 5520</h3><div class="price" dir="auto">VES 380.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i7-1185G7 
+🧠 Memoria RAM: 16 GB DDR4 GB
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-5520-2 · 1200×1600</div></div></article><article class="card" data-q="hp 255 g10 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8gb ddr5 
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon(tm) graphics 486mb
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-255-g10-4.jpg" alt="HP 255 G10" loading="lazy"></div><div class="body"><h3 dir="auto">HP 255 G10</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8GB DDR5 
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon(TM) Graphics 486MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-255-g10-4 · 900×1600</div></div></article><article class="card" data-q="dell latitude 7420 💻 procesador: intel core i5-1145g7
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 340.00"><div class="ph"><img src="images/dell-latitude-7420-2.jpg" alt="Dell Latitude 7420" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 7420</h3><div class="price" dir="auto">VES 340.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1145G7
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-7420-2 · 1200×1600</div></div></article><article class="card" data-q="dell inspiron 15- 3525 💻 procesador: amd ryzen 5-5625u
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (496mb)
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/dell-inspiron-15-3525.jpg" alt="Dell Inspiron 15- 3525" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Inspiron 15- 3525</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-5625U
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (496MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-inspiron-15-3525 · 1200×1600</div></div></article><article class="card" data-q="hp omnibook5 16 agixxx 💻 procesador: amd ryzen ai 7-350w
+🧠 memoria ram: 16 gb ddr5
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics 860m  (2gb)
+🪟 sistema operativo: windows 11 home ves 780.00"><div class="ph"><img src="images/hp-omnibook5-16-agixxx.jpg" alt="HP OMNIBOOK5 16 AGIXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP OMNIBOOK5 16 AGIXXX</h3><div class="price" dir="auto">VES 780.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen AI 7-350W
+🧠 Memoria RAM: 16 GB DDR5
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics 860M  (2GB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-omnibook5-16-agixxx · 1200×1600</div></div></article><article class="card" data-q="dell latitude 5520 💻 procesador: i5-1135g7
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 512 ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/dell-latitude-5520-3.jpg" alt="Dell Latitude 5520" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 5520</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: i5-1135G7
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 512 SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-5520-3 · 1200×1600</div></div></article><article class="card" data-q="acer nitro anv15-52 💻 procesador: intel core i5-13420h
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb) gpu rtx 5050
+🪟 sistema operativo: windows 11 home ves 950.00"><div class="ph"><img src="images/acer-nitro-anv15-52.jpg" alt="Acer Nitro ANV15-52" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Nitro ANV15-52</h3><div class="price" dir="auto">VES 950.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-13420H
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB) GPU RTX 5050
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-nitro-anv15-52 · 1200×1600</div></div></article><article class="card" data-q="hp 15-fcoxxx tactil 💻 procesador: amd ryzen 3-7320u
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics  (486mb)
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-15-fcoxxx-tactil.jpg" alt="HP 15-FCOXXX tactil" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-FCOXXX tactil</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics  (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-fcoxxx-tactil · 1200×1600</div></div></article><article class="card" data-q="lenovo 83le 💻 procesador: intel n150
+🧠 memoria ram: 4 gb ddr5
+💾 almacenamiento: 128gb ssd
+🎮 tarjeta gráfica: intel  graphics (128mb)
+🪟 sistema operativo: windows 10 home ves 180.00"><div class="ph"><img src="images/lenovo-83le.jpg" alt="Lenovo 83LE" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo 83LE</h3><div class="price" dir="auto">VES 180.00</div><p class="desc" dir="auto">💻 Procesador: Intel N150
+🧠 Memoria RAM: 4 GB DDR5
+💾 Almacenamiento: 128GB SSD
+🎮 Tarjeta Gráfica: Intel  Graphics (128MB)
+🪟 Sistema Operativo: Windows 10 Home</p><div class="tech">lenovo-83le · 1200×1600</div></div></article><article class="card" data-q="acer aspire 3-a315-58 💻 procesador: intel core i3-1115g4
+🧠 memoria ram: 8 gb ddr4 gb
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics 128mb
+🪟 sistema operativo: windows 11 home ves 250.00"><div class="ph"><img src="images/acer-aspire-3-a315-58.jpg" alt="Acer Aspire 3-A315-58" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Aspire 3-A315-58</h3><div class="price" dir="auto">VES 250.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-1115G4
+🧠 Memoria RAM: 8 GB DDR4 GB
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-aspire-3-a315-58 · 1200×1600</div></div></article><article class="card" data-q="acer aspire ag15-51p 💻 procesador: intel core i5-1334u
+🧠 memoria ram: 8gb ddr4
+💾 almacenamiento: 256 ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb) 
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/acer-aspire-ag15-51p.jpg" alt="Acer Aspire AG15-51P" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Aspire AG15-51P</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1334U
+🧠 Memoria RAM: 8GB DDR4
+💾 Almacenamiento: 256 SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB) 
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-aspire-ag15-51p · 900×1600</div></div></article><article class="card" data-q="acer nitro gaming an515-55 💻 procesador: intel core i5-10300h
+🧠 memoria ram: 16 gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: gpu gtx 1650 4gb
+🪟 sistema operativo: windows 11 home ves 520.00"><div class="ph"><img src="images/acer-nitro-gaming-an515-55.jpg" alt="Acer Nitro Gaming AN515-55" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Nitro Gaming AN515-55</h3><div class="price" dir="auto">VES 520.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-10300H
+🧠 Memoria RAM: 16 GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: GPU GTX 1650 4GB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-nitro-gaming-an515-55 · 1200×1600</div></div></article><article class="card" data-q="hp 15 efixxx 💻 procesador: amd ryzen 3-3250u
+🧠 memoria ram: 8 ddr4 gb
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon graphics 2gb
+🪟 sistema operativo: windows 11 home
+👆pantalla táctil ves 250.00"><div class="ph"><img src="images/hp-15-efixxx.jpg" alt="HP 15 EFIXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15 EFIXXX</h3><div class="price" dir="auto">VES 250.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-3250U
+🧠 Memoria RAM: 8 DDR4 GB
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics 2GB
+🪟 Sistema Operativo: Windows 11 Home
+👆Pantalla Táctil</p><div class="tech">hp-15-efixxx · 1200×1600</div></div></article><article class="card" data-q="dell 15 dc15250 💻 procesador: intel core 3 100u
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel graphics 128mb
+🪟 sistema operativo: windows 11 home ves 420.00"><div class="ph"><img src="images/dell-15-dc15250.jpg" alt="Dell 15 DC15250" loading="lazy"></div><div class="body"><h3 dir="auto">Dell 15 DC15250</h3><div class="price" dir="auto">VES 420.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core 3 100U
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-15-dc15250 · 1200×1600</div></div></article><article class="card" data-q="lenovo 82qd 💻 procesador: intel core i3- 1215u
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home
+👆pantalla táctil ves 300.00"><div class="ph"><img src="images/lenovo-82qd.jpg" alt="Lenovo 82QD" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo 82QD</h3><div class="price" dir="auto">VES 300.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3- 1215U
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home
+👆Pantalla Táctil</p><div class="tech">lenovo-82qd · 1200×1600</div></div></article><article class="card" data-q="microsoft surface 3 💻 procesador: intel core i5- 1035g7
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 128gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home
+👆pantalla táctil ves 240.00"><div class="ph"><img src="images/microsoft-surface-3.jpg" alt="Microsoft Surface 3" loading="lazy"></div><div class="body"><h3 dir="auto">Microsoft Surface 3</h3><div class="price" dir="auto">VES 240.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5- 1035G7
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 128GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home
+👆Pantalla Táctil</p><div class="tech">microsoft-surface-3 · 1200×1600</div></div></article><article class="card" data-q="acer nitro nl16-71g 💻 procesador: intel core i5-13420h
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: nvidia geforce rtx 3050 (6gb)
+🪟 sistema operativo: windows 11 home ves 730.00"><div class="ph"><img src="images/acer-nitro-nl16-71g.jpg" alt="Acer Nitro NL16-71G" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Nitro NL16-71G</h3><div class="price" dir="auto">VES 730.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-13420H
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: NVIDIA GeForce RTX 3050 (6GB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-nitro-nl16-71g · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad 1-15amn7 💻 procesador: amd ryzen 5-7520u 
+🧠 memoria ram: 8gb ddr5
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeont 610m (2gb)
+🪟 sistema operativo: windows 11 home ves 390.00"><div class="ph"><img src="images/lenovo-ideapad-1-15amn7-2.jpg" alt="Lenovo Ideapad 1-15AMN7" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1-15AMN7</h3><div class="price" dir="auto">VES 390.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520U 
+🧠 Memoria RAM: 8GB DDR5
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD RadeonT 610M (2GB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-1-15amn7-2 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 7420 💻 procesador: intel core i5-1145g7
+🧠 memoria ram: 16gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel iris xe graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 340.00"><div class="ph"><img src="images/dell-latitude-7420-3.jpg" alt="Dell Latitude 7420" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 7420</h3><div class="price" dir="auto">VES 340.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1145G7
+🧠 Memoria RAM: 16GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel Iris Xe Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-7420-3 · 1200×1600</div></div></article><article class="card" data-q="hp 17-cn0xxx 💻 procesador: intel core i3-1125g4
+🧠 memoria ram: 8gb ddr4
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: intel(r) uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 300.00"><div class="ph"><img src="images/hp-17-cn0xxx.jpg" alt="HP 17-CN0XXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 17-CN0XXX</h3><div class="price" dir="auto">VES 300.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-1125G4
+🧠 Memoria RAM: 8GB DDR4
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: Intel(R) UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-17-cn0xxx · 900×1600</div></div></article><article class="card" data-q="dell inspiron 14-5440 💻 procesador: intel core i5-1334u 
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 450.00"><div class="ph"><img src="images/dell-inspiron-14-5440.jpg" alt="Dell Inspiron 14-5440" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Inspiron 14-5440</h3><div class="price" dir="auto">VES 450.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1334U 
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-inspiron-14-5440 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 7410 💻 procesador: intel core i5-10310u
+🧠 memoria ram: 16gb ddr4
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 310.00"><div class="ph"><img src="images/dell-latitude-7410.jpg" alt="Dell Latitude 7410" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 7410</h3><div class="price" dir="auto">VES 310.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-10310U
+🧠 Memoria RAM: 16GB DDR4
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-7410 · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad 1-15iau7 💻 procesador: intel core i5-1235u 
+🧠 memoria ram: 8 gb ddr4 gb
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: intel uhd graphics 128mb
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/lenovo-ideapad-1-15iau7-2.jpg" alt="Lenovo Ideapad 1-15IAU7" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1-15IAU7</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1235U 
+🧠 Memoria RAM: 8 GB DDR4 GB
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-1-15iau7-2 · 1200×1600</div></div></article><article class="card" data-q="hp omnibook3 15 fnoxxx 💻 procesador: amd ryzen ai5-340w
+🧠 memoria ram: 16 gb ddr5
+💾 almacenamiento: 512 gb ssd
+🎮 tarjeta gráfica: amd radeon graphics 840m  (512mb)
+🪟 sistema operativo: windows 11 home ves 700.00"><div class="ph"><img src="images/hp-omnibook3-15-fnoxxx-2.jpg" alt="HP OMNIBOOK3 15 FNOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP OMNIBOOK3 15 FNOXXX</h3><div class="price" dir="auto">VES 700.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen Ai5-340W
+🧠 Memoria RAM: 16 GB DDR5
+💾 Almacenamiento: 512 GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics 840M  (512MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-omnibook3-15-fnoxxx-2 · 1200×1600</div></div></article><article class="card" data-q="lenovo ideapad 1-14igl05 💻 procesador: intel celeron n4020
+🧠 memoria ram: 4 gb ddr4 gb
+💾 almacenamiento: 64gb ssd
+🎮 tarjeta gráfica: intel uhd graphics 128mb
+🪟 sistema operativo: windows 11 home ves 120.00"><div class="ph"><img src="images/lenovo-ideapad-1-14igl05.jpg" alt="Lenovo Ideapad 1-14IGL05" loading="lazy"></div><div class="body"><h3 dir="auto">Lenovo Ideapad 1-14IGL05</h3><div class="price" dir="auto">VES 120.00</div><p class="desc" dir="auto">💻 Procesador: Intel Celeron N4020
+🧠 Memoria RAM: 4 GB DDR4 GB
+💾 Almacenamiento: 64GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">lenovo-ideapad-1-14igl05 · 1200×1600</div></div></article><article class="card" data-q="dell latitude 3550 💻 procesador: intel core i5-1335u
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 256 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics 128mb
+🪟 sistema operativo: windows 11 home ves 400.00"><div class="ph"><img src="images/dell-latitude-3550-2.jpg" alt="Dell Latitude 3550" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Latitude 3550</h3><div class="price" dir="auto">VES 400.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i5-1335U
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 256 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-latitude-3550-2 · 1200×1600</div></div></article><article class="card" data-q="hp 15-fcoxxx 💻 procesador: amd ryzen 3-7320u 
+🧠 memoria ram: 8gb ddr5
+💾 almacenamiento: 256gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 330.00"><div class="ph"><img src="images/hp-15-fcoxxx-5.jpg" alt="HP 15-FCOXXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 15-FCOXXX</h3><div class="price" dir="auto">VES 330.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 3-7320U 
+🧠 Memoria RAM: 8GB DDR5
+💾 Almacenamiento: 256GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-15-fcoxxx-5 · 1200×1600</div></div></article><article class="card" data-q="macbook air with m2 modelo a2681 💻 procesador: apple m2
+🧠 memoria ram: 8 gb 
+💾 almacenamiento: 512 gb ssd
+🪟 sistema operativo: macos ves 700.00"><div class="ph"><img src="images/macbook-air-with-m2-modelo-a2681.jpg" alt="MacBook Air With M2 MODELO A2681" loading="lazy"></div><div class="body"><h3 dir="auto">MacBook Air With M2 MODELO A2681</h3><div class="price" dir="auto">VES 700.00</div><p class="desc" dir="auto">💻 Procesador: Apple M2
+🧠 Memoria RAM: 8 GB 
+💾 Almacenamiento: 512 GB SSD
+🪟 Sistema Operativo: MacOS</p><div class="tech">macbook-air-with-m2-modelo-a2681 · 1200×1600</div></div></article><article class="card" data-q="hp 17-cp3xxx 💻 procesador: amd ryzen 5-7430u 
+🧠 memoria ram: 8gb ddr4
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 390.00"><div class="ph"><img src="images/hp-17-cp3xxx.jpg" alt="HP 17-CP3XXX" loading="lazy"></div><div class="body"><h3 dir="auto">HP 17-CP3XXX</h3><div class="price" dir="auto">VES 390.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7430U 
+🧠 Memoria RAM: 8GB DDR4
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">hp-17-cp3xxx · 1200×1600</div></div></article><article class="card" data-q="asus vivobook x1404va 💻 procesador: intel core i3-1315u
+🧠 memoria ram: 8gb ddr4
+💾 almacenamiento: 128gb ssd
+🎮 tarjeta gráfica: intel(r) uhd graphics (128mb)
+🪟 sistema operativo: windows 11 home ves 340.00"><div class="ph"><img src="images/asus-vivobook-x1404va.jpg" alt="Asus VivoBook X1404VA" loading="lazy"></div><div class="body"><h3 dir="auto">Asus VivoBook X1404VA</h3><div class="price" dir="auto">VES 340.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-1315U
+🧠 Memoria RAM: 8GB DDR4
+💾 Almacenamiento: 128GB SSD
+🎮 Tarjeta Gráfica: Intel(R) UHD Graphics (128MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">asus-vivobook-x1404va · 900×1600</div></div></article><article class="card" data-q="dell gaming g15-5515 💻 procesador: amd ryzen edition 7-5800h
+🧠 memoria ram: 8 gb ddr4
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: gpu rtx 3050ti (4gb)
+🪟 sistema operativo: windows 11 home ves 650.00"><div class="ph"><img src="images/dell-gaming-g15-5515.jpg" alt="Dell Gaming G15-5515" loading="lazy"></div><div class="body"><h3 dir="auto">Dell Gaming G15-5515</h3><div class="price" dir="auto">VES 650.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen EDITION 7-5800H
+🧠 Memoria RAM: 8 GB DDR4
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: GPU RTX 3050Ti (4GB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-gaming-g15-5515 · 1200×1600</div></div></article><article class="card" data-q="dell 15 dc15255 💻 procesador: amd ryzen 5-7520
+🧠 memoria ram: 8 gb ddr5
+💾 almacenamiento: 512gb ssd
+🎮 tarjeta gráfica: amd radeon graphics (486mb)
+🪟 sistema operativo: windows 11 home ves 430.00"><div class="ph"><img src="images/dell-15-dc15255.jpg" alt="DELL 15 DC15255" loading="lazy"></div><div class="body"><h3 dir="auto">DELL 15 DC15255</h3><div class="price" dir="auto">VES 430.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520
+🧠 Memoria RAM: 8 GB DDR5
+💾 Almacenamiento: 512GB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (486MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">dell-15-dc15255 · 1200×1600</div></div></article><article class="card" data-q="acer aspire a315-24pt 💻 procesador: amd ryzen 5-7520u 
+🧠 memoria ram: 16 gb ddr5
+💾 almacenamiento: 1tb ssd
+🎮 tarjeta gráfica: amd radeon graphics (489mb)
+🪟 sistema operativo: windows 11 home ves 550.00"><div class="ph"><img src="images/acer-aspire-a315-24pt-2.jpg" alt="Acer Aspire A315-24PT" loading="lazy"></div><div class="body"><h3 dir="auto">Acer Aspire A315-24PT</h3><div class="price" dir="auto">VES 550.00</div><p class="desc" dir="auto">💻 Procesador: AMD Ryzen 5-7520U 
+🧠 Memoria RAM: 16 GB DDR5
+💾 Almacenamiento: 1TB SSD
+🎮 Tarjeta Gráfica: AMD Radeon Graphics (489MB)
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">acer-aspire-a315-24pt-2 · 1200×1600</div></div></article><article class="card" data-q="asus vivobook x1404za 💻 procesador: intel core i3-1215u 
+🧠 memoria ram: 8 gb ddr4 gb
+💾 almacenamiento: 128 gb ssd
+🎮 tarjeta gráfica: intel uhd graphics 128mb
+🪟 sistema operativo: windows 11 home ves 280.00"><div class="ph"><img src="images/asus-vivobook-x1404za.jpg" alt="Asus Vivobook X1404ZA" loading="lazy"></div><div class="body"><h3 dir="auto">Asus Vivobook X1404ZA</h3><div class="price" dir="auto">VES 280.00</div><p class="desc" dir="auto">💻 Procesador: Intel Core i3-1215U 
+🧠 Memoria RAM: 8 GB DDR4 GB
+💾 Almacenamiento: 128 GB SSD
+🎮 Tarjeta Gráfica: Intel UHD Graphics 128MB
+🪟 Sistema Operativo: Windows 11 Home</p><div class="tech">asus-vivobook-x1404za · 1200×1600</div></div></article></div></section>
+<p id="none" class="empty" hidden>Ningún producto coincide con la búsqueda.</p>
+<footer class="site"><a href="https://catalogexport.com/go/website/es/" target="_blank" rel="noopener">¿Quieres una web de pedidos para este catálogo?</a></footer>
+</div>
+<script>
+(function(){var q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',function(){var t=q.value.trim().toLowerCase(),any=false;
+document.querySelectorAll('section').forEach(function(s){var n=0;
+s.querySelectorAll('.card').forEach(function(c){var m=!t||c.getAttribute('data-q').indexOf(t)>=0;c.hidden=!m;if(m)n++;});
+s.hidden=n===0;if(n)any=true;});none.hidden=any;});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.thumbs a');if(!a)return;e.preventDefault();
+var c=a.closest('.card');c.querySelector('.ph img').src=a.getAttribute('href');
+c.querySelectorAll('.thumbs a').forEach(function(t){t.classList.toggle('on',t===a);});});})();
+</script>
+</body>
+</html>
