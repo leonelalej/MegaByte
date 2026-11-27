@@ -1,21 +1,22 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * MegaByte Maracaibo — Design Tokens & Utility Contracts (v5.0 Electric Flagship)
- * Anchored in MegaByte Cobalt Blue, deep obsidian hero/footer stage, cool catalog canvas,
- * flat white product cards, and authentic WhatsApp / Zelle / Instagram / Pago Movil tokens.
+ * MegaByte Maracaibo — Minimalist Dual-Theme & Zero-Lag Design Tokens (v6.0)
+ * Apple-minimalist restraint (Gamatech/LunaTech inspired) + MegaByte Cobalt Blue identity.
  * All exact hex/OKLCH values live exclusively on CSS custom-property declarations below.
  */
 
 @theme {
-  /* 60% Cool Tech Catalog Canvas & Light Surface Tokens */
-  --color-bg-primary: #F4F7FB;
-  --color-surface-catalog: #F4F7FB;
+  /* 60% Light Mode Canvas & Surface Tokens */
+  --color-bg-primary: #F5F7FA;
+  --color-surface-catalog: #F5F7FA;
   --color-surface-card: #FFFFFF;
-  --color-surface-subtle: #F1F5F9;
-  --color-surface-hover: #EAF0F7;
+  --color-surface-subtle: #EDF1F7;
+  --color-surface-hover: #E5EBF3;
+  --color-surface-photo: #FFFFFF;
 
-  /* Hero & Flagship Footer Dark-Tech Surface Tokens */
+  /* Legacy Hero / Dark-Stage Surface Aliases (kept cleanly mapped) */
   --color-surface-hero: #071324;
   --color-surface-hero-elevated: #0E1F3A;
   --color-surface-hero-border: #1E3A5F;
@@ -25,21 +26,21 @@
   /* 30% Light-Canvas Ink & Structural Border Tokens */
   --color-text-primary: #0F172A;
   --color-text-secondary: #334155;
-  --color-text-muted: #475569;
+  --color-text-muted: #526074;
   --color-text-inverse: #FFFFFF;
   --color-border-subtle: #E2E8F0;
   --color-border-strong: #CBD5E1;
   --color-border-interactive: #94A3B8;
 
-  /* 10% MegaByte Brand Cobalt & Electric Tech Accents */
+  /* 10% MegaByte Brand Cobalt & Sky Accents */
   --color-brand-primary: #0071CA;
   --color-brand-primary-hover: #005BA3;
   --color-brand-primary-deep: #004B87;
-  --color-brand-soft: #EFF6FF;
+  --color-brand-soft: #EBF5FF;
   --color-brand-border: #BFDBFE;
   --color-brand-accent: #0369A1;
   --color-brand-accent-soft: #E0F2FE;
-  --color-brand-electric: #38BDF8;
+  --color-brand-electric: #0284C7;
   --color-brand-cobalt-glow: #0071CA;
 
   /* WhatsApp Conversion (WCAG AA >= 5.02:1 with white text) & Official Emblem Tokens */
@@ -76,16 +77,16 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-2xl: 1.25rem;
   --radius-full: 9999px;
 
-  /* Elevation Tokens (strictly flat cards at rest; cobalt-tinted lift on fine hover; 1-ring depth on dark) */
+  /* Lightweight Elevation Tokens (flat cards at rest; restrained subtle lift on hover) */
   --shadow-none: none;
-  --shadow-card-hover: 0 0 0 1px oklch(0.5451 0.1618 251.7 / 0.14), 0 12px 28px -8px oklch(0.5451 0.1618 251.7 / 0.18), 0 4px 10px -4px oklch(0.2077 0.0398 265.8 / 0.08);
-  --shadow-popover: 0 12px 28px -8px oklch(0.2077 0.0398 265.8 / 0.16), 0 4px 10px -4px oklch(0.2077 0.0398 265.8 / 0.08);
-  --shadow-modal: 0 24px 48px -12px oklch(0.2077 0.0398 265.8 / 0.22);
-  --shadow-hero-stage: 0 0 0 1px oklch(1 0 0 / 0.08), 0 24px 48px -12px oklch(0.11 0.03 255 / 0.65);
-  --shadow-wa-fab: 0 10px 26px -4px oklch(0.4479 0.1083 151.3 / 0.42), 0 4px 10px -2px oklch(0.2077 0.0398 265.8 / 0.18);
+  --shadow-card-hover: 0 8px 24px -8px oklch(0.2077 0.0398 265.8 / 0.10), 0 2px 6px -2px oklch(0.2077 0.0398 265.8 / 0.05);
+  --shadow-popover: 0 10px 24px -8px oklch(0.2077 0.0398 265.8 / 0.14), 0 2px 6px -2px oklch(0.2077 0.0398 265.8 / 0.06);
+  --shadow-modal: 0 20px 44px -12px oklch(0.2077 0.0398 265.8 / 0.20);
+  --shadow-hero-stage: 0 0 0 1px oklch(1 0 0 / 0.08), 0 18px 38px -12px oklch(0.11 0.03 255 / 0.50);
+  --shadow-wa-fab: 0 8px 20px -4px oklch(0.4479 0.1083 151.3 / 0.35), 0 2px 6px -1px oklch(0.2077 0.0398 265.8 / 0.14);
 
   /* Motion Timing & Calibrated Curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -123,7 +124,7 @@
   line-gap-override: 0%;
 }
 
-/* Canonical semantic token aliases + surface meshes, shadows, spacing, motion & layer scale */
+/* Canonical semantic token aliases + lightweight ambient glow, shadows, spacing & layers */
 :root {
   color-scheme: light;
 
@@ -133,6 +134,7 @@
   --surface-raised: var(--color-surface-card);
   --surface-card: var(--color-surface-card);
   --surface-overlay: var(--color-surface-subtle);
+  --surface-photo: var(--color-surface-photo);
   --surface-hero: var(--color-surface-hero);
   --surface-hero-elevated: var(--color-surface-hero-elevated);
   --text-primary: var(--color-text-primary);
@@ -153,21 +155,23 @@
   --color-ig-end: var(--color-ig-3);
   --gradient-instagram: linear-gradient(135deg, var(--color-ig-1) 0%, var(--color-ig-2) 38%, var(--color-ig-3) 72%, var(--color-ig-4) 100%);
 
-  /* Hero & dark-tech surface CSS-only gradients and glass treatments */
-  --hero-stage-mesh: radial-gradient(920px circle at 84% 16%, oklch(0.5451 0.1618 251.7 / 0.36), transparent 58%), radial-gradient(640px circle at 10% 88%, oklch(0.76 0.14 230 / 0.18), transparent 55%), linear-gradient(155deg, var(--color-surface-hero) 0%, var(--color-surface-hero-elevated) 55%, var(--color-surface-hero) 100%);
-  --hero-tech-grid-image: radial-gradient(circle, oklch(1 0 0 / 0.12) 1px, transparent 1px), linear-gradient(to right, oklch(1 0 0 / 0.035) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 0.035) 1px, transparent 1px);
+  /* Lightweight CSS-only radial ambient glow (zero filter:blur GPU cost) */
+  --hero-ambient-glow: radial-gradient(720px circle at 80% 10%, oklch(0.5451 0.1618 251.7 / 0.08), transparent 65%), radial-gradient(540px circle at 15% 20%, oklch(0.60 0.14 230 / 0.06), transparent 60%);
+
+  /* Legacy dark-stage CSS-only gradients (zero blur filter) */
+  --hero-stage-mesh: radial-gradient(920px circle at 84% 16%, oklch(0.5451 0.1618 251.7 / 0.28), transparent 58%), radial-gradient(640px circle at 10% 88%, oklch(0.76 0.14 230 / 0.14), transparent 55%), linear-gradient(155deg, var(--color-surface-hero) 0%, var(--color-surface-hero-elevated) 55%, var(--color-surface-hero) 100%);
+  --hero-tech-grid-image: radial-gradient(circle, oklch(1 0 0 / 0.10) 1px, transparent 1px), linear-gradient(to right, oklch(1 0 0 / 0.03) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 0.03) 1px, transparent 1px);
   --hero-glass-bg: oklch(1 0 0 / 0.08);
   --hero-glass-bg-hover: oklch(1 0 0 / 0.15);
   --hero-glass-border: oklch(1 0 0 / 0.22);
-  --hero-glass-border-hover: oklch(0.76 0.14 230 / 0.60);
-  --hero-glass-glow: 0 0 0 1px oklch(0.76 0.14 230 / 0.28), 0 10px 24px -6px oklch(0.5451 0.1618 251.7 / 0.38);
+  --hero-glass-border-hover: oklch(0.76 0.14 230 / 0.55);
+  --hero-glass-glow: 0 0 0 1px oklch(0.76 0.14 230 / 0.24), 0 8px 20px -6px oklch(0.5451 0.1618 251.7 / 0.30);
 
-  /* Card accent & tactile CTA shadows */
-  --card-top-accent-gradient: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-electric) 100%);
-  --shadow-btn-primary: 0 1px 2px oklch(0.2077 0.0398 265.8 / 0.16), 0 4px 12px -2px oklch(0.5451 0.1618 251.7 / 0.28);
-  --shadow-btn-primary-hover: 0 2px 4px oklch(0.2077 0.0398 265.8 / 0.18), 0 8px 18px -4px oklch(0.5451 0.1618 251.7 / 0.36);
-  --shadow-btn-whatsapp: 0 1px 2px oklch(0.2077 0.0398 265.8 / 0.16), 0 4px 12px -2px oklch(0.5273 0.1371 150.1 / 0.28);
-  --shadow-btn-whatsapp-hover: 0 2px 4px oklch(0.2077 0.0398 265.8 / 0.18), 0 8px 18px -4px oklch(0.5273 0.1371 150.1 / 0.36);
+  /* Tactile CTA shadows */
+  --shadow-btn-primary: 0 1px 2px oklch(0.2077 0.0398 265.8 / 0.12), 0 3px 10px -2px oklch(0.5451 0.1618 251.7 / 0.22);
+  --shadow-btn-primary-hover: 0 2px 4px oklch(0.2077 0.0398 265.8 / 0.14), 0 6px 14px -4px oklch(0.5451 0.1618 251.7 / 0.28);
+  --shadow-btn-whatsapp: 0 1px 2px oklch(0.2077 0.0398 265.8 / 0.12), 0 3px 10px -2px oklch(0.5273 0.1371 150.1 / 0.22);
+  --shadow-btn-whatsapp-hover: 0 2px 4px oklch(0.2077 0.0398 265.8 / 0.14), 0 6px 14px -4px oklch(0.5273 0.1371 150.1 / 0.28);
 
   /* 8pt spacing scale */
   --space-1: 0.25rem;
@@ -195,6 +199,56 @@
   --z-overlay: 40;
   --z-modal: 50;
   --z-toast: 60;
+}
+
+/* Obsidian Dark Mode (activated via .dark class on <html>) */
+html.dark {
+  color-scheme: dark;
+
+  --color-bg-primary: #070B14;
+  --color-surface-catalog: #070B14;
+  --color-surface-card: #0F172A;
+  --color-surface-subtle: #162033;
+  --color-surface-hover: #1E293B;
+  --color-surface-photo: #FFFFFF;
+
+  --color-surface-hero: #070B14;
+  --color-surface-hero-elevated: #0F172A;
+  --color-surface-hero-border: #1E293B;
+  --color-text-on-dark: #F8FAFC;
+  --color-text-on-dark-muted: #CBD5E1;
+
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-border-subtle: #1E293B;
+  --color-border-strong: #334155;
+  --color-border-interactive: #475569;
+
+  /* Solid primary keeps 4.98:1 contrast with white button text; text/pill accents step up to sky */
+  --color-brand-primary: #0071CA;
+  --color-brand-primary-hover: #005BA3;
+  --color-brand-primary-deep: #38BDF8;
+  --color-brand-soft: #0C2544;
+  --color-brand-border: #1D4ED8;
+  --color-brand-accent: #38BDF8;
+  --color-brand-accent-soft: #0C2544;
+  --color-brand-electric: #38BDF8;
+
+  --color-whatsapp-soft: #052E16;
+  --color-whatsapp-text: #4ADE80;
+  --color-zelle-soft: #2E1065;
+  --color-danger: #F87171;
+  --color-danger-soft: #450A0A;
+  --color-warning: #FBBF24;
+  --color-warning-soft: #451A03;
+
+  --shadow-card-hover: 0 0 0 1px oklch(0.76 0.14 230 / 0.18), 0 12px 28px -8px oklch(0.04 0.02 260 / 0.60);
+  --shadow-popover: 0 12px 28px -8px oklch(0.04 0.02 260 / 0.65);
+  --shadow-modal: 0 24px 48px -12px oklch(0.04 0.02 260 / 0.78);
+  --shadow-wa-fab: 0 10px 24px -6px oklch(0.04 0.02 260 / 0.65), 0 4px 10px -2px oklch(0.4479 0.1083 151.3 / 0.35);
+
+  --hero-ambient-glow: radial-gradient(720px circle at 80% 10%, oklch(0.5451 0.1618 251.7 / 0.16), transparent 65%), radial-gradient(540px circle at 15% 20%, oklch(0.76 0.14 230 / 0.10), transparent 60%);
 }
 
 @layer base {
@@ -249,6 +303,10 @@
     outline-offset: 2px;
   }
 
+  html.dark :focus-visible {
+    outline-color: var(--color-brand-electric);
+  }
+
   @media (pointer: coarse) {
     input,
     select,
@@ -288,7 +346,28 @@
     font-feature-settings: "tnum" 1, "zero" 1;
   }
 
-  /* Flagship Dark-Tech Hero Stage & Precision Hardware Grid */
+  /* Lightweight CSS-only radial ambient glow for Hero (zero blur filters) */
+  .mb-hero-ambient {
+    background-image: var(--hero-ambient-glow);
+    background-repeat: no-repeat;
+  }
+
+  /* Instant paint optimization for below-the-fold sections */
+  .mb-section-cv {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+
+  /* Lightweight GPU modal entrance keyframes (zero Framer Motion JS overhead) */
+  .mb-modal-backdrop {
+    animation: mb-modal-fade-in 160ms var(--ease-out) both;
+  }
+
+  .mb-modal-panel {
+    animation: mb-modal-scale-in 160ms var(--ease-out) both;
+  }
+
+  /* Legacy dark-stage helpers (no blur filter, zero looping animations) */
   .mb-hero-stage {
     position: relative;
     overflow: clip;
@@ -320,8 +399,6 @@
     border: 1px solid var(--color-surface-hero-border);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-hero-stage);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 
   .mb-dark-surface {
@@ -336,39 +413,20 @@
 
   /*
    * ZERO NESTED CARDS CONTRACT:
-   * Product cards are single flat white surfaces resting directly on --color-bg-primary.
-   * No outer bordered wrapper around the grid, no inner bordered boxes around price or specs.
+   * Product cards are single flat surfaces resting directly on --color-bg-primary.
+   * No outer bordered wrapper around the grid, no inner bordered boxes around price or specs,
+   * and zero ::before pseudo-bar animation overhead.
    */
   .mb-flat-card {
     position: relative;
     background-color: var(--color-surface-card);
     border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-none);
     transition:
-      border-color var(--duration-normal) var(--ease-out),
-      box-shadow var(--duration-normal) var(--ease-out),
-      transform var(--duration-normal) var(--ease-out);
-  }
-
-  /* Crisp brand-cobalt top-edge accent reveal (pure compositor transform + opacity) */
-  .mb-flat-card::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 3px;
-    background-image: var(--card-top-accent-gradient);
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
-    opacity: 0;
-    transform: scaleX(0.35);
-    transform-origin: center;
-    pointer-events: none;
-    z-index: 1;
-    transition:
-      opacity var(--duration-normal) var(--ease-out),
-      transform var(--duration-normal) var(--ease-out);
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   /* Guard against accidental nested card styling inside a product card */
@@ -379,10 +437,6 @@
     background-color: transparent;
   }
 
-  .mb-flat-card .mb-flat-card::before {
-    display: none;
-  }
-
   /* Subtle internal hairline divider permitted inside flat cards (never a nested box) */
   .mb-flat-card-divider {
     border-top: 1px solid var(--color-border-subtle);
@@ -390,18 +444,13 @@
 
   @media (hover: hover) and (pointer: fine) {
     .mb-flat-card:hover {
-      border-color: var(--color-brand-border);
+      border-color: var(--color-border-strong);
       box-shadow: var(--shadow-card-hover);
-      transform: translateY(-4px);
-    }
-
-    .mb-flat-card:hover::before {
-      opacity: 1;
-      transform: scaleX(1);
+      transform: translateY(-2px);
     }
   }
 
-  /* Interactive button primitives (44px+ touch targets, tactile shadow + lift + 0.97 press) */
+  /* Interactive button primitives (44px+ touch targets, subtle lift + 0.97 press) */
   .mb-btn-primary {
     display: inline-flex;
     align-items: center;
@@ -504,7 +553,7 @@
     transform: scale(0.97);
   }
 
-  /* Translucent crisp dark-surface secondary button */
+  /* Crisp translucent secondary button for dark surfaces (no blur filter) */
   .mb-btn-hero-glass {
     display: inline-flex;
     align-items: center;
@@ -520,8 +569,6 @@
     font-weight: 600;
     font-size: 0.9375rem;
     line-height: 1.2;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     cursor: pointer;
     transition:
       background-color var(--duration-fast) var(--ease-out),
@@ -568,7 +615,7 @@
     }
   }
 
-  /* Floating WhatsApp FAB with gentle compositor pulse ring */
+  /* Sleek, calm Gamatech-style WhatsApp FAB (zero looping pulse) */
   .mb-wa-fab {
     position: fixed;
     right: max(1.25rem, env(safe-area-inset-right));
@@ -578,10 +625,10 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-width: 3.25rem;
-    min-height: 3.25rem;
+    min-width: 3.5rem;
+    min-height: 3.5rem;
     padding: var(--space-3);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-2xl);
     background-color: var(--color-whatsapp);
     color: var(--color-text-inverse);
     font-family: var(--font-display);
@@ -592,34 +639,21 @@
     cursor: pointer;
     transition:
       background-color var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
-  }
-
-  .mb-wa-fab::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-color: var(--color-whatsapp-brand);
-    opacity: 0;
-    pointer-events: none;
-    z-index: -1;
-    animation: mb-wa-pulse 2.6s var(--ease-out) infinite;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .mb-wa-fab:hover {
       background-color: var(--color-whatsapp-hover);
-      transform: translateY(-2px) scale(1.03);
+      transform: scale(1.05);
     }
   }
 
   .mb-wa-fab:active {
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
 
-  /* Pulsing live "Abierto / Disponible" status dot */
+  /* Calm static "Abierto / Disponible" dot (zero looping GPU ping) */
   .mb-live-dot {
     position: relative;
     display: inline-block;
@@ -630,18 +664,7 @@
     flex-shrink: 0;
   }
 
-  .mb-live-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-color: var(--color-whatsapp-brand);
-    opacity: 0.65;
-    pointer-events: none;
-    animation: mb-live-ping 2s var(--ease-out) infinite;
-  }
-
-  /* Optional smooth GPU brand marquee strip */
+  /* Static clean brand row fallback (zero looping marquee repaints) */
   .mb-marquee-viewport {
     position: relative;
     overflow: hidden;
@@ -649,53 +672,29 @@
 
   .mb-marquee-track {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    width: max-content;
-    gap: var(--space-8);
-    animation: mb-marquee 28s linear infinite;
-    will-change: transform;
-  }
-
-  .mb-marquee-viewport:hover .mb-marquee-track,
-  .mb-marquee-track:hover,
-  .mb-marquee-track:focus-within {
-    animation-play-state: paused;
+    gap: var(--space-3);
   }
 }
 
-@keyframes mb-wa-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.45;
-  }
-  70% {
-    transform: scale(1.42);
+@keyframes mb-modal-fade-in {
+  from {
     opacity: 0;
   }
-  100% {
-    transform: scale(1.42);
-    opacity: 0;
+  to {
+    opacity: 1;
   }
 }
 
-@keyframes mb-live-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  75%,
-  100% {
-    transform: scale(2.25);
+@keyframes mb-modal-scale-in {
+  from {
     opacity: 0;
+    transform: scale(0.97) translateY(6px);
   }
-}
-
-@keyframes mb-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -712,6 +711,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .mb-modal-backdrop,
+  .mb-modal-panel {
+    animation: none !important;
   }
 
   .mb-flat-card:hover,
@@ -732,19 +736,5 @@
   button:hover .mb-icon-nudge-y,
   .group:hover .mb-icon-nudge-y {
     transform: none;
-  }
-
-  .mb-wa-fab::before,
-  .mb-live-dot::after {
-    animation: none !important;
-    opacity: 0;
-  }
-
-  .mb-marquee-track {
-    animation: none !important;
-    transform: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
   }
 }

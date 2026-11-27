@@ -1,27 +1,24 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowUpDown,
-  Cpu,
-  HardDrive,
-  MemoryStick,
-  Monitor,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  List,
   RotateCcw,
   Search,
-  Sparkles,
   X,
-  Zap,
-  ZoomIn,
 } from 'lucide-react';
-import { MotionConfig, motion } from 'motion/react';
 import {
   CATALOG_UI_COPY,
   buildGeneralWhatsAppMessage,
   buildWhatsAppSendUrl,
 } from '../data/brand';
-import { TechBrandIcon, WhatsAppIcon, normalizeTechBrandKey } from './BrandIcons';
+import { WhatsAppIcon, normalizeTechBrandKey } from './BrandIcons';
 import type { CatalogProduct, CatalogSortOption } from './catalog-types';
-import { ImageLightboxModal } from './ImageLightboxModal';
-import { WhatsAppInquiryModal } from './WhatsAppInquiryModal';
+
+const ImageLightboxModal = lazy(() => import('./ImageLightboxModal'));
+const WhatsAppInquiryModal = lazy(() => import('./WhatsAppInquiryModal'));
 
 export interface CatalogAppProps {
   products: CatalogProduct[];
@@ -29,22 +26,9 @@ export interface CatalogAppProps {
   brands: string[];
 }
 
-type PriceTierId = 'all' | 'under-250' | '250-500' | 'over-500';
+type CatalogViewMode = 'grid' | 'list';
 
-interface PriceTierOption {
-  readonly id: PriceTierId;
-  readonly label: string;
-  readonly matches: (price: number) => boolean;
-}
-
-type CardSpecKind = 'cpu' | 'ram' | 'storage' | 'screen' | 'gpu';
-
-interface CardSpecItem {
-  readonly kind: CardSpecKind;
-  readonly value: string;
-  readonly fullWidth: boolean;
-}
-
+const ITEMS_PER_PAGE = 15;
 const ALL_CATEGORIES = CATALOG_UI_COPY.allCategoriesLabel;
 const ALL_BRANDS = 'ALL';
 
@@ -58,15 +42,6 @@ const PREFERRED_BRAND_ORDER = [
   'MSI',
   'Microsoft',
 ] as const;
-
-const PRICE_TIERS: readonly PriceTierOption[] = [
-  { id: 'all', label: 'Todos', matches: () => true },
-  { id: 'under-250', label: 'Hasta $250', matches: (price) => price <= 250 },
-  { id: '250-500', label: '$250–$500', matches: (price) => price > 250 && price <= 500 },
-  { id: 'over-500', label: '+$500', matches: (price) => price > 500 },
-] as const;
-
-const CARD_ENTRANCE_EASE = [0.23, 1, 0.32, 1] as const;
 
 function normalizeSearchText(value: string): string {
   return value
@@ -85,66 +60,115 @@ function formatUsdPrice(price: number): string {
   })}`;
 }
 
-function extractCardSpecs(specs?: string[]): CardSpecItem[] {
+function extractCardSpecs(specs?: string[]): string[] {
   if (!specs || specs.length === 0) return [];
-  const items: CardSpecItem[] = [];
+
+  let cpu = '';
+  let ram = '';
+  let storage = '';
+  let gpu = '';
+  let screen = '';
+  const extras: string[] = [];
 
   for (const raw of specs) {
     const idx = raw.indexOf(':');
     const label = idx > 0 ? raw.slice(0, idx).trim().toLowerCase() : '';
     const val = idx > 0 ? raw.slice(idx + 1).trim() : raw.trim();
-
     if (!val) continue;
 
-    if (label.includes('procesador')) {
-      items.push({ kind: 'cpu', value: val, fullWidth: true });
-    } else if (label.includes('ram') || label.includes('memoria')) {
-      items.push({ kind: 'ram', value: val, fullWidth: false });
-    } else if (label.includes('almacenamiento') || label.includes('ssd')) {
-      items.push({ kind: 'storage', value: val, fullWidth: false });
-    } else if (label.includes('pantalla')) {
-      items.push({ kind: 'screen', value: `Pantalla ${val}`, fullWidth: true });
+    if (!cpu && label.includes('procesador')) {
+      cpu = val;
+    } else if (!ram && (label.includes('ram') || label.includes('memoria'))) {
+      ram = val;
+    } else if (!storage && (label.includes('almacenamiento') || label.includes('ssd'))) {
+      storage = val;
     } else if (
-      label.includes('gráficos') &&
+      !gpu &&
+      (label.includes('gráficos') || label.includes('graficos')) &&
       /(rtx|gtx|radeon rx|radeon 8)/i.test(val)
     ) {
-      items.push({ kind: 'gpu', value: val, fullWidth: true });
+      gpu = val;
+    } else if (!screen && label.includes('pantalla')) {
+      screen = /^pantalla\b/i.test(val) ? val : `Pantalla ${val}`;
+    } else if (!label.includes('sistema operativo')) {
+      extras.push(val);
     }
   }
 
-  return items.slice(0, 4);
+  const lines: string[] = [];
+  if (cpu) lines.push(cpu);
+
+  const highlight = gpu || screen;
+  if (highlight) {
+    const memoryPair = [ram, storage].filter(Boolean).join(' · ');
+    if (memoryPair) lines.push(memoryPair);
+    lines.push(highlight);
+  } else {
+    if (ram) lines.push(ram);
+    if (storage) lines.push(storage);
+  }
+
+  for (const extra of extras) {
+    if (lines.length >= 3) break;
+    lines.push(extra);
+  }
+
+  return lines.slice(0, 3);
 }
 
-function renderCardSpecIcon(kind: CardSpecKind) {
-  switch (kind) {
-    case 'cpu':
-      return <Cpu className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />;
-    case 'ram':
-      return <MemoryStick className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />;
-    case 'storage':
-      return <HardDrive className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />;
-    case 'screen':
-      return <Monitor className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />;
-    case 'gpu':
-      return <Zap className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />;
+function getPaginationTokens(currentPage: number, totalPages: number): Array<number | 'ellipsis'> {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
   }
+
+  const tokens: Array<number | 'ellipsis'> = [1];
+  const windowStart = Math.max(2, currentPage - 1);
+  const windowEnd = Math.min(totalPages - 1, currentPage + 1);
+
+  if (windowStart > 2) tokens.push('ellipsis');
+  for (let page = windowStart; page <= windowEnd; page++) {
+    tokens.push(page);
+  }
+  if (windowEnd < totalPages - 1) tokens.push('ellipsis');
+  tokens.push(totalPages);
+
+  return tokens;
 }
 
 export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(ALL_CATEGORIES);
   const [selectedBrand, setSelectedBrand] = useState<string>(ALL_BRANDS);
-  const [selectedPriceTier, setSelectedPriceTier] = useState<PriceTierId>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<CatalogSortOption>('featured');
+  const [viewMode, setViewMode] = useState<CatalogViewMode>('grid');
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [inquiryProduct, setInquiryProduct] = useState<CatalogProduct | null>(null);
   const [lightboxProduct, setLightboxProduct] = useState<CatalogProduct | null>(null);
-  const [hasHydrated, setHasHydrated] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => {
-    setHasHydrated(true);
+  const scrollToCatalogTop = useCallback(() => {
+    const target = sectionRef.current ?? document.getElementById('catalogo');
+    if (!target) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, []);
+
+  const handleCloseInquiry = useCallback(() => {
+    setInquiryProduct(null);
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxProduct(null);
+  }, []);
+
+  const handleInquireFromLightbox = useCallback((prod: CatalogProduct) => {
+    setLightboxProduct(null);
+    setInquiryProduct(prod);
   }, []);
 
   const productsById = useMemo(() => {
@@ -178,6 +202,13 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
   }, [orderedBrands]);
 
   useEffect(() => {
+    const handleSearchEvent = (event: Event) => {
+      const custom = event as CustomEvent<{ query?: string }>;
+      const nextQuery = typeof custom.detail?.query === 'string' ? custom.detail.query : '';
+      setSearchQuery(nextQuery);
+      setCurrentPage(1);
+    };
+
     const handleInquireEvent = (event: Event) => {
       const custom = event as CustomEvent<{ productId?: string }>;
       const productId = custom.detail?.productId;
@@ -215,28 +246,22 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
       }
 
       setSelectedCategory(ALL_CATEGORIES);
-      setSelectedPriceTier('all');
-
-      const target = sectionRef.current ?? document.getElementById('catalogo');
-      if (target) {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({
-          behavior: prefersReduced ? 'auto' : 'smooth',
-          block: 'start',
-        });
-      }
+      setCurrentPage(1);
+      scrollToCatalogTop();
     };
 
+    window.addEventListener('megabyte:search', handleSearchEvent);
     window.addEventListener('megabyte:inquire', handleInquireEvent);
     window.addEventListener('megabyte:inspect', handleInspectEvent);
     window.addEventListener('megabyte:filter-brand', handleFilterBrandEvent);
 
     return () => {
+      window.removeEventListener('megabyte:search', handleSearchEvent);
       window.removeEventListener('megabyte:inquire', handleInquireEvent);
       window.removeEventListener('megabyte:inspect', handleInspectEvent);
       window.removeEventListener('megabyte:filter-brand', handleFilterBrandEvent);
     };
-  }, [productsById, brandLookup]);
+  }, [productsById, brandLookup, scrollToCatalogTop]);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -277,11 +302,6 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
     return map;
   }, [products]);
 
-  const activePriceTier = useMemo(
-    () => PRICE_TIERS.find((tier) => tier.id === selectedPriceTier) ?? PRICE_TIERS[0],
-    [selectedPriceTier]
-  );
-
   const filteredProducts = useMemo(() => {
     const normalizedQuery = normalizeSearchText(searchQuery);
     const queryTokens = normalizedQuery ? normalizedQuery.split(/\s+/).filter(Boolean) : [];
@@ -291,9 +311,6 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
         return false;
       }
       if (selectedBrand !== ALL_BRANDS && product.brand !== selectedBrand) {
-        return false;
-      }
-      if (!activePriceTier.matches(product.price)) {
         return false;
       }
       if (queryTokens.length > 0) {
@@ -326,34 +343,77 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
     products,
     selectedCategory,
     selectedBrand,
-    activePriceTier,
     searchQuery,
     sortBy,
     searchableIndex,
   ]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedProducts = useMemo(
+    () => filteredProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE),
+    [filteredProducts, startIndex]
+  );
+  const rangeStart = filteredProducts.length === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(startIndex + ITEMS_PER_PAGE, filteredProducts.length);
+  const paginationTokens = useMemo(
+    () => getPaginationTokens(safePage, totalPages),
+    [safePage, totalPages]
+  );
+
   const hasActiveFilters =
     selectedCategory !== ALL_CATEGORIES ||
     selectedBrand !== ALL_BRANDS ||
-    selectedPriceTier !== 'all' ||
     searchQuery.trim().length > 0 ||
     sortBy !== 'featured';
+
+  const dispatchSearchSync = (query: string) => {
+    window.dispatchEvent(
+      new CustomEvent('megabyte:search-sync', { detail: { query } })
+    );
+  };
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    setCurrentPage(1);
+  };
+
+  const handleBrandChange = (brand: string) => {
+    setSelectedBrand(brand);
+    setCurrentPage(1);
+  };
+
+  const handleSortChange = (nextSort: CatalogSortOption) => {
+    setSortBy(nextSort);
+    setCurrentPage(1);
+  };
+
+  const handleLocalSearchChange = (nextQuery: string) => {
+    setSearchQuery(nextQuery);
+    setCurrentPage(1);
+    dispatchSearchSync(nextQuery);
+  };
+
+  const handleClearSearch = () => {
+    handleLocalSearchChange('');
+    searchInputRef.current?.focus();
+  };
 
   const handleResetFilters = () => {
     setSelectedCategory(ALL_CATEGORIES);
     setSelectedBrand(ALL_BRANDS);
-    setSelectedPriceTier('all');
     setSearchQuery('');
     setSortBy('featured');
+    setCurrentPage(1);
+    dispatchSearchSync('');
   };
 
-  const handleClearSearch = () => {
-    setSearchQuery('');
-    searchInputRef.current?.focus();
-  };
-
-  const handleToggleBrand = (brand: string) => {
-    setSelectedBrand((prev) => (prev === brand ? ALL_BRANDS : brand));
+  const handlePageChange = (nextPage: number) => {
+    const clamped = Math.min(Math.max(1, nextPage), totalPages);
+    if (clamped === safePage) return;
+    setCurrentPage(clamped);
+    scrollToCatalogTop();
   };
 
   const categoryOptions = useMemo(() => [ALL_CATEGORIES, ...categories], [categories]);
@@ -365,64 +425,112 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <section
         ref={sectionRef}
         id="catalogo"
         aria-labelledby="catalogo-heading"
-        className="scroll-mt-16 py-6 sm:py-8"
+        className="scroll-mt-20 py-6 sm:py-8"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2
-              id="catalogo-heading"
-              className="font-display text-xl sm:text-2xl font-bold text-text-primary text-balance"
-            >
-              {CATALOG_UI_COPY.sectionTitle}
-            </h2>
+          {/* Row 1: Calm, single-row Category Pills (not sticky) */}
+          <nav
+            aria-label="Filtrar por categoría"
+            className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {categoryOptions.map((category) => {
+              const isActive = selectedCategory === category;
+              const count = categoryCounts.get(category) ?? 0;
 
-            <div className="flex items-center gap-2.5">
-              <span aria-live="polite" className="text-xs sm:text-sm text-text-muted">
-                Mostrando{' '}
-                <motion.span
-                  key={filteredProducts.length}
-                  initial={hasHydrated ? { opacity: 0.45, y: -2 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.15, ease: CARD_ENTRANCE_EASE }}
-                  className="inline-block font-mono font-bold text-text-primary tabular-price"
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => handleCategoryChange(category)}
+                  aria-pressed={isActive}
+                  className={`shrink-0 inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full text-xs sm:text-sm font-display font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] ${
+                    isActive
+                      ? 'bg-brand-primary text-text-inverse border border-brand-primary'
+                      : 'bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary hover:border-border-interactive hover:bg-surface-hover'
+                  }`}
                 >
-                  {filteredProducts.length}
-                </motion.span>{' '}
-                de{' '}
-                <span className="font-mono font-semibold text-text-primary tabular-price">
-                  {products.length}
-                </span>{' '}
-                equipos
+                  <span>{category}</span>
+                  <span
+                    className={`tabular-price text-xs ${
+                      isActive ? 'text-text-inverse/95' : 'text-text-muted'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Row 2: Minimalist Toolbar */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 mt-6 mb-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <h2
+                id="catalogo-heading"
+                className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-bold text-text-primary text-balance"
+              >
+                <span
+                  className="w-1 h-5 rounded-full bg-brand-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{CATALOG_UI_COPY.sectionTitle}</span>
+              </h2>
+
+              <span aria-live="polite" className="text-xs sm:text-sm text-text-muted">
+                {filteredProducts.length > 0 ? (
+                  <>
+                    Mostrando{' '}
+                    <span className="tabular-price font-semibold text-text-primary">
+                      {rangeStart}–{rangeEnd}
+                    </span>{' '}
+                    de{' '}
+                    <span className="tabular-price font-semibold text-text-primary">
+                      {filteredProducts.length}
+                    </span>{' '}
+                    {filteredProducts.length === 1 ? 'equipo' : 'equipos'}
+                    {filteredProducts.length !== products.length && (
+                      <span>
+                        {' '}
+                        (de <span className="tabular-price">{products.length}</span>)
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <span className="tabular-price font-semibold text-text-primary">0</span> de{' '}
+                    <span className="tabular-price font-semibold text-text-primary">
+                      {products.length}
+                    </span>{' '}
+                    equipos
+                  </>
+                )}
               </span>
 
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-md text-xs font-display font-semibold text-brand-primary hover:text-brand-primary-hover hover:bg-brand-soft transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-11 px-2.5 rounded-lg text-xs font-display font-semibold text-brand-primary-deep hover:bg-brand-soft transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer"
                 >
-                  <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Limpiar filtros</span>
+                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Limpiar</span>
                 </button>
               )}
             </div>
-          </div>
 
-          {/* 3-Row Sticky Filter Dock (Search + Budget + Sort / Categories / Brands) */}
-          <div className="md:sticky md:top-16 z-10 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-3 bg-bg-primary/95 backdrop-blur-md border-y border-border-subtle mb-5 sm:mb-6 space-y-2.5">
-            {/* Row 1: Search Input + Quick Budget Pills + Sort Dropdown */}
-            <div className="flex flex-col lg:flex-row lg:items-center gap-2.5">
-              <div className="relative flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Compact inline search synced with Header */}
+              <div className="relative flex-1 min-w-[12rem] sm:flex-initial sm:w-52">
                 <label htmlFor="buscar-catalogo" className="sr-only">
                   Buscar laptops por modelo, marca, procesador, RAM o almacenamiento
                 </label>
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted"
                   aria-hidden="true"
                 />
                 <input
@@ -430,334 +538,334 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
                   id="buscar-catalogo"
                   type="search"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={CATALOG_UI_COPY.searchPlaceholder}
+                  onChange={(e) => handleLocalSearchChange(e.target.value)}
+                  placeholder="Buscar laptop o spec..."
                   autoComplete="off"
-                  className="scroll-mt-24 w-full min-h-11 pl-10 pr-12 py-2 rounded-md bg-surface-card border border-border-strong text-base sm:text-sm text-text-primary placeholder:text-text-muted hover:border-border-interactive focus:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/25 transition-colors duration-150"
+                  className="w-full min-h-11 pl-9 pr-10 py-2 rounded-xl bg-surface-card border border-border-subtle text-base sm:text-sm text-text-primary placeholder:text-text-muted hover:border-border-interactive focus:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/25 transition-colors duration-150"
                 />
                 {searchQuery.length > 0 && (
                   <button
                     type="button"
                     onClick={handleClearSearch}
                     aria-label="Limpiar búsqueda"
-                    className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-text-muted hover:text-text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.96] transition-colors duration-150 cursor-pointer"
+                    className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-11 min-w-11 rounded-xl text-text-muted hover:text-text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.96] transition-colors duration-150 cursor-pointer"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
-                {/* Quick Budget / Price Tier Pills */}
-                <div
-                  role="group"
-                  aria-label="Filtrar por rango de presupuesto en USD"
-                  className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              {/* Compact Brand Select */}
+              <div className="relative flex-1 min-w-[9.5rem] sm:flex-initial">
+                <label htmlFor="marca-catalogo" className="sr-only">
+                  Filtrar por marca
+                </label>
+                <select
+                  id="marca-catalogo"
+                  value={selectedBrand}
+                  onChange={(e) => handleBrandChange(e.target.value)}
+                  className="w-full sm:w-44 appearance-none min-h-11 pl-3.5 pr-9 py-2 rounded-xl bg-surface-card border border-border-subtle text-base sm:text-sm font-medium text-text-primary hover:border-border-interactive focus:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/25 transition-colors duration-150 cursor-pointer"
                 >
-                  {PRICE_TIERS.map((tier) => {
-                    const isActive = selectedPriceTier === tier.id;
-                    return (
-                      <button
-                        key={tier.id}
-                        type="button"
-                        onClick={() => setSelectedPriceTier(tier.id)}
-                        aria-pressed={isActive}
-                        className={`shrink-0 min-h-11 px-3 py-2 rounded-md text-xs font-display font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer ${
-                          isActive
-                            ? 'bg-brand-soft text-brand-primary-deep border border-brand-border'
-                            : 'bg-surface-card text-text-secondary border border-border-subtle hover:border-border-interactive hover:bg-surface-hover hover:text-text-primary'
-                        }`}
-                      >
-                        {tier.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Sort Select */}
-                <div className="relative shrink-0">
-                  <label htmlFor="ordenar-catalogo" className="sr-only">
-                    Ordenar equipos
-                  </label>
-                  <ArrowUpDown
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted"
-                    aria-hidden="true"
-                  />
-                  <select
-                    id="ordenar-catalogo"
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as CatalogSortOption)}
-                    className="w-full sm:w-48 min-h-11 pl-9 pr-7 py-2 rounded-md bg-surface-card border border-border-strong text-base sm:text-sm font-medium text-text-primary hover:border-border-interactive focus:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/25 transition-colors duration-150 cursor-pointer"
-                  >
-                    <option value="featured">Destacados primero</option>
-                    <option value="price-asc">Precio: menor a mayor</option>
-                    <option value="price-desc">Precio: mayor a menor</option>
-                    <option value="name-asc">Nombre: A–Z</option>
-                  </select>
-                </div>
+                  <option value={ALL_BRANDS}>
+                    {CATALOG_UI_COPY.allBrandsLabel} ({brandCounts.get(ALL_BRANDS) ?? products.length})
+                  </option>
+                  {orderedBrands.map((brand) => (
+                    <option key={brand} value={brand}>
+                      {brand} ({brandCounts.get(brand) ?? 0})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted"
+                  aria-hidden="true"
+                />
               </div>
-            </div>
 
-            {/* Row 2: Animated Category Pills */}
-            <nav
-              aria-label="Filtrar por categoría"
-              className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {categoryOptions.map((category) => {
-                const isActive = selectedCategory === category;
-                const count = categoryCounts.get(category) ?? 0;
+              {/* Compact Sort Select */}
+              <div className="relative flex-1 min-w-[8.5rem] sm:flex-initial">
+                <label htmlFor="ordenar-catalogo" className="sr-only">
+                  Ordenar equipos
+                </label>
+                <select
+                  id="ordenar-catalogo"
+                  value={sortBy}
+                  onChange={(e) => handleSortChange(e.target.value as CatalogSortOption)}
+                  className="w-full sm:w-40 appearance-none min-h-11 pl-3.5 pr-9 py-2 rounded-xl bg-surface-card border border-border-subtle text-base sm:text-sm font-medium text-text-primary hover:border-border-interactive focus:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/25 transition-colors duration-150 cursor-pointer"
+                >
+                  <option value="featured">Destacados</option>
+                  <option value="price-asc">Menor precio</option>
+                  <option value="price-desc">Mayor precio</option>
+                  <option value="name-asc">A–Z</option>
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted"
+                  aria-hidden="true"
+                />
+              </div>
 
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    aria-pressed={isActive}
-                    className={`relative shrink-0 min-h-11 px-3.5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] ${
-                      isActive
-                        ? 'border border-transparent'
-                        : 'bg-surface-card border border-border-subtle hover:border-border-interactive hover:bg-surface-hover'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="catalog-category-pill"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 480,
-                          damping: 36,
-                          mass: 0.7,
-                        }}
-                        className="absolute inset-0 rounded-full bg-brand-primary"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 inline-flex items-center gap-1.5 ${
-                        isActive ? 'text-text-inverse' : 'text-text-secondary'
-                      }`}
-                    >
-                      <span>{category}</span>
-                      <span
-                        className={`font-mono text-xs tabular-price ${
-                          isActive ? 'text-text-inverse/85' : 'text-text-muted'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Row 3: Clickable Brand Filter Chips with Real TechBrandIcon Logos */}
-            <div
-              role="group"
-              aria-label="Filtrar por marca"
-              className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedBrand(ALL_BRANDS)}
-                aria-pressed={selectedBrand === ALL_BRANDS}
-                className={`shrink-0 inline-flex items-center gap-1.5 min-h-11 px-3.5 py-2 rounded-lg text-xs font-display font-bold whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer ${
-                  selectedBrand === ALL_BRANDS
-                    ? 'bg-surface-hero text-text-on-dark border border-surface-hero'
-                    : 'bg-surface-card text-text-secondary border border-border-subtle hover:border-border-interactive hover:bg-surface-hover hover:text-text-primary'
-                }`}
+              {/* Grid / List View Switcher */}
+              <div
+                role="group"
+                aria-label="Cambiar vista del catálogo"
+                className="inline-flex items-center gap-1 shrink-0"
               >
-                <span>Todas</span>
-                <span
-                  className={`font-mono text-[11px] tabular-price ${
-                    selectedBrand === ALL_BRANDS ? 'text-text-on-dark-muted' : 'text-text-muted'
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  aria-pressed={viewMode === 'grid'}
+                  aria-label="Vista en cuadrícula"
+                  className={`inline-flex items-center justify-center min-h-11 min-w-11 rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer ${
+                    viewMode === 'grid'
+                      ? 'bg-brand-primary text-text-inverse border-brand-primary'
+                      : 'bg-surface-card text-text-secondary border-border-subtle hover:text-text-primary hover:border-border-interactive hover:bg-surface-hover'
                   }`}
                 >
-                  {brandCounts.get(ALL_BRANDS) ?? products.length}
-                </span>
-              </button>
-
-              {orderedBrands.map((brand) => {
-                const isActive = selectedBrand === brand;
-                const count = brandCounts.get(brand) ?? 0;
-
-                return (
-                  <button
-                    key={brand}
-                    type="button"
-                    onClick={() => handleToggleBrand(brand)}
-                    aria-pressed={isActive}
-                    className={`shrink-0 inline-flex items-center gap-2 min-h-11 px-3 py-2 rounded-lg text-xs font-display font-bold whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer ${
-                      isActive
-                        ? 'bg-surface-hero text-text-on-dark border border-surface-hero'
-                        : 'bg-surface-card text-text-secondary border border-border-subtle hover:border-border-interactive hover:bg-surface-hover hover:text-text-primary'
-                    }`}
-                  >
-                    <TechBrandIcon
-                      brand={brand}
-                      className={`h-4 w-4 shrink-0 ${
-                        isActive ? 'text-brand-electric' : 'text-brand-primary'
-                      }`}
-                    />
-                    <span>{brand}</span>
-                    <span
-                      className={`font-mono text-[11px] tabular-price ${
-                        isActive ? 'text-text-on-dark-muted' : 'text-text-muted'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
+                  <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('list')}
+                  aria-pressed={viewMode === 'list'}
+                  aria-label="Vista en lista"
+                  className={`inline-flex items-center justify-center min-h-11 min-w-11 rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer ${
+                    viewMode === 'list'
+                      ? 'bg-brand-primary text-text-inverse border-brand-primary'
+                      : 'bg-surface-card text-text-secondary border-border-subtle hover:text-text-primary hover:border-border-interactive hover:bg-surface-hover'
+                  }`}
+                >
+                  <List className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-              {filteredProducts.map((product, index) => {
-                const keySpecs = extractCardSpecs(product.specs);
+          {paginatedProducts.length > 0 ? (
+            <>
+              {viewMode === 'grid' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {paginatedProducts.map((product, index) => {
+                    const specLines = extractCardSpecs(product.specs);
 
-                return (
-                  <motion.article
-                    key={product.id}
-                    initial={hasHydrated ? { opacity: 0, y: 8 } : false}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.18,
-                      delay: hasHydrated ? Math.min(index, 7) * 0.015 : 0,
-                      ease: CARD_ENTRANCE_EASE,
-                    }}
-                    className="mb-flat-card flex flex-col overflow-hidden"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setLightboxProduct(product)}
-                      aria-label={`Ampliar foto y ficha técnica de ${product.name}`}
-                      className="group relative block aspect-[4/3] w-full bg-surface-subtle overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-primary"
-                    >
-                      <img
-                        src={product.imageSrc}
-                        alt={product.imageAlt}
-                        width={product.imageWidth}
-                        height={product.imageHeight}
-                        loading={index < 4 ? 'eager' : 'lazy'}
-                        fetchPriority={index < 2 ? 'high' : undefined}
-                        decoding={index < 4 ? 'sync' : 'async'}
-                        className="h-full w-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-[1.06]"
-                      />
-
-                      {/* Top-left translucent Brand micro-mark (no border/nested card) */}
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-surface-card/90 backdrop-blur-xs px-2.5 py-1 text-xs font-display font-bold text-text-primary"
+                    return (
+                      <article
+                        key={product.id}
+                        onClick={() => setLightboxProduct(product)}
+                        className="mb-flat-card group flex flex-col overflow-hidden cursor-pointer"
                       >
-                        <TechBrandIcon
-                          brand={product.brand}
-                          className="h-3.5 w-3.5 shrink-0 text-brand-primary"
-                        />
-                        <span>{product.brand}</span>
-                      </span>
-
-                      {/* Top-right Featured OR Live Disponible indicator */}
-                      {product.featured ? (
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-brand-soft/95 backdrop-blur-xs px-2.5 py-1 text-xs font-display font-bold text-brand-primary-deep"
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setLightboxProduct(product);
+                          }}
+                          aria-label={`Ampliar foto y ficha técnica de ${product.name}`}
+                          className="relative block aspect-[4/3] w-full bg-surface-photo p-4 overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-primary"
                         >
-                          <Sparkles className="h-3 w-3 shrink-0 text-brand-primary" />
-                          <span>Destacado</span>
-                        </span>
-                      ) : (
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-surface-card/90 backdrop-blur-xs px-2.5 py-1 text-xs font-semibold text-whatsapp-text"
-                        >
-                          {product.inStock && <span className="mb-live-dot" />}
-                          <span>{product.inStock ? 'Disponible' : 'Consultar'}</span>
-                        </span>
-                      )}
+                          <img
+                            src={product.imageSrc}
+                            alt={product.imageAlt}
+                            width={product.imageWidth}
+                            height={product.imageHeight}
+                            loading={index < 3 ? 'eager' : 'lazy'}
+                            fetchPriority={index < 2 ? 'high' : undefined}
+                            decoding="async"
+                            className="object-contain w-full h-full transition-transform duration-200 group-hover:scale-[1.03]"
+                          />
 
-                      {/* Bottom-right floating Ver ficha zoom pill */}
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-surface-card/90 backdrop-blur-xs px-2.5 py-1 text-xs font-display font-semibold text-text-primary transition-colors duration-150 group-hover:bg-brand-primary group-hover:text-text-inverse"
-                      >
-                        <ZoomIn className="h-3.5 w-3.5 shrink-0" />
-                        <span>Ver ficha</span>
-                      </span>
-                    </button>
-
-                    <div className="flex flex-1 flex-col p-4 sm:p-5">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-brand-accent truncate">
-                          {product.category}
-                        </span>
-                        {product.featured && (
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-whatsapp-text shrink-0">
-                            {product.inStock && <span className="mb-live-dot" aria-hidden="true" />}
-                            <span>
-                              {product.inStock ? CATALOG_UI_COPY.inStockBadge : 'Consultar'}
-                            </span>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-3 left-3 bg-surface-subtle text-text-secondary text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                          >
+                            {product.brand}
                           </span>
-                        )}
-                      </div>
+                        </button>
 
-                      <h3 className="mt-1.5 font-display text-[1.0625rem] font-bold leading-[1.3] text-text-primary line-clamp-2 min-w-0 text-balance">
-                        {product.name}
-                      </h3>
+                        <div className="p-5 flex flex-1 flex-col">
+                          <span className="text-xs font-medium text-text-muted truncate">
+                            {product.category}
+                          </span>
 
-                      {keySpecs.length > 0 && (
-                        <ul className="mt-2.5 grid grid-cols-2 gap-x-2.5 gap-y-1.5 text-xs text-text-secondary">
-                          {keySpecs.map((spec, specIdx) => (
-                            <li
-                              key={`${product.id}-spec-${specIdx}`}
-                              className={`flex items-center gap-1.5 min-w-0 ${
-                                spec.fullWidth ? 'col-span-2' : 'col-span-1'
-                              }`}
+                          <h3 className="mt-1 font-display text-base font-bold text-text-primary line-clamp-2 leading-snug text-balance">
+                            {product.name}
+                          </h3>
+
+                          {specLines.length > 0 && (
+                            <ul className="mt-2.5 space-y-1 text-xs text-text-secondary">
+                              {specLines.map((spec, specIdx) => (
+                                <li
+                                  key={`${product.id}-spec-${specIdx}`}
+                                  className="flex items-center gap-2 min-w-0"
+                                >
+                                  <span
+                                    className="w-1 h-1 rounded-full bg-border-interactive shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="truncate">{spec}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+
+                          <div className="mt-auto pt-4 border-t border-border-subtle flex items-center justify-between gap-3">
+                            <data
+                              value={product.price}
+                              className="tabular-price text-xl font-extrabold text-brand-primary-deep"
                             >
-                              {renderCardSpecIcon(spec.kind)}
-                              <span className="truncate font-medium">{spec.value}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                              {formatUsdPrice(product.price)}
+                            </data>
 
-                      <p className="mt-2.5 mb-3.5 text-xs sm:text-sm text-text-muted leading-snug line-clamp-2 text-pretty">
-                        {product.description}
-                      </p>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setInquiryProduct(product);
+                              }}
+                              aria-label={`Consultar ${product.name} por WhatsApp`}
+                              className="mb-btn-whatsapp text-xs sm:text-sm px-3.5 py-2 shrink-0 whitespace-nowrap"
+                            >
+                              <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0" />
+                              <span>Consultar</span>
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {paginatedProducts.map((product, index) => {
+                    const specSummary = extractCardSpecs(product.specs).join(' · ');
 
-                      <div className="mt-auto pt-3.5 mb-flat-card-divider space-y-3">
-                        <div className="flex items-baseline justify-between gap-2">
+                    return (
+                      <article
+                        key={product.id}
+                        onClick={() => setLightboxProduct(product)}
+                        className="mb-flat-card group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5 p-4 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setLightboxProduct(product);
+                            }}
+                            aria-label={`Ampliar foto y ficha técnica de ${product.name}`}
+                            className="w-24 h-24 sm:w-28 sm:h-24 rounded-xl bg-surface-photo p-2 shrink-0 overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-brand-primary"
+                          >
+                            <img
+                              src={product.imageSrc}
+                              alt={product.imageAlt}
+                              width={product.imageWidth}
+                              height={product.imageHeight}
+                              loading={index < 3 ? 'eager' : 'lazy'}
+                              fetchPriority={index < 2 ? 'high' : undefined}
+                              decoding="async"
+                              className="object-contain w-full h-full transition-transform duration-200 group-hover:scale-[1.03]"
+                            />
+                          </button>
+
+                          <div className="min-w-0 flex-1">
+                            <span className="block text-xs font-medium text-text-muted truncate">
+                              {product.brand} · {product.category}
+                            </span>
+
+                            <h3 className="mt-0.5 font-display text-sm sm:text-base font-bold text-text-primary line-clamp-2 leading-snug text-balance">
+                              {product.name}
+                            </h3>
+
+                            {specSummary && (
+                              <span className="mt-1 block text-xs text-text-secondary truncate">
+                                {specSummary}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-border-subtle shrink-0">
                           <data
                             value={product.price}
-                            className="tabular-price text-2xl font-extrabold leading-none text-text-primary"
+                            className="tabular-price text-xl font-extrabold text-brand-primary-deep"
                           >
                             {formatUsdPrice(product.price)}
                           </data>
-                          <span className="text-xs font-medium text-text-muted">
-                            USD · Zelle · Pago Móvil
-                          </span>
-                        </div>
 
-                        <button
-                          type="button"
-                          onClick={() => setInquiryProduct(product)}
-                          className="mb-btn-whatsapp w-full group pl-3.5 pr-4 text-sm"
-                          aria-label={`Consultar o pedir ${product.name} por WhatsApp`}
-                        >
-                          <WhatsAppIcon
-                            variant="mono"
-                            className="h-4 w-4 shrink-0 mb-icon-nudge"
-                          />
-                          <span>Consultar / Pedir</span>
-                        </button>
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setInquiryProduct(product);
+                            }}
+                            aria-label={`Consultar ${product.name} por WhatsApp`}
+                            className="mb-btn-whatsapp text-xs sm:text-sm px-3.5 py-2 shrink-0 whitespace-nowrap"
+                          >
+                            <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0" />
+                            <span>Consultar</span>
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Minimalist Pagination Controls */}
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Paginación del catálogo"
+                  className="mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(safePage - 1)}
+                    disabled={safePage <= 1}
+                    aria-label="Página anterior"
+                    className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-xl bg-surface-card border border-border-subtle text-xs sm:text-sm font-display font-semibold text-text-secondary hover:text-text-primary hover:border-border-interactive hover:bg-surface-hover disabled:opacity-45 disabled:pointer-events-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Anterior</span>
+                  </button>
+
+                  {paginationTokens.map((token, idx) =>
+                    token === 'ellipsis' ? (
+                      <span
+                        key={`ellipsis-${idx}`}
+                        aria-hidden="true"
+                        className="inline-flex items-center justify-center min-h-11 min-w-8 text-sm text-text-muted select-none"
+                      >
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={token}
+                        type="button"
+                        onClick={() => handlePageChange(token)}
+                        aria-label={`Página ${token}`}
+                        aria-current={token === safePage ? 'page' : undefined}
+                        className={`inline-flex items-center justify-center min-h-11 min-w-11 px-2.5 rounded-xl text-sm font-display font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer ${
+                          token === safePage
+                            ? 'bg-brand-primary text-text-inverse border border-brand-primary'
+                            : 'bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary hover:border-border-interactive hover:bg-surface-hover'
+                        }`}
+                      >
+                        <span className="tabular-price">{token}</span>
+                      </button>
+                    )
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(safePage + 1)}
+                    disabled={safePage >= totalPages}
+                    aria-label="Página siguiente"
+                    className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-xl bg-surface-card border border-border-subtle text-xs sm:text-sm font-display font-semibold text-text-secondary hover:text-text-primary hover:border-border-interactive hover:bg-surface-hover disabled:opacity-45 disabled:pointer-events-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary active:scale-[0.97] cursor-pointer"
+                  >
+                    <span>Siguiente</span>
+                    <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </button>
+                </nav>
+              )}
+            </>
           ) : (
             <div className="mb-flat-card max-w-lg mx-auto my-8 p-6 sm:p-8 text-center">
               <h3 className="font-display text-lg font-bold text-text-primary">
@@ -793,22 +901,27 @@ export function CatalogApp({ products, categories, brands }: CatalogAppProps) {
         </div>
       </section>
 
-      <WhatsAppInquiryModal
-        product={inquiryProduct}
-        isOpen={inquiryProduct !== null}
-        onClose={() => setInquiryProduct(null)}
-      />
+      {inquiryProduct !== null && (
+        <Suspense fallback={null}>
+          <WhatsAppInquiryModal
+            product={inquiryProduct}
+            isOpen={true}
+            onClose={handleCloseInquiry}
+          />
+        </Suspense>
+      )}
 
-      <ImageLightboxModal
-        product={lightboxProduct}
-        isOpen={lightboxProduct !== null}
-        onClose={() => setLightboxProduct(null)}
-        onInquire={(prod) => {
-          setLightboxProduct(null);
-          setInquiryProduct(prod);
-        }}
-      />
-    </MotionConfig>
+      {lightboxProduct !== null && (
+        <Suspense fallback={null}>
+          <ImageLightboxModal
+            product={lightboxProduct}
+            isOpen={true}
+            onClose={handleCloseLightbox}
+            onInquire={handleInquireFromLightbox}
+          />
+        </Suspense>
+      )}
+    </>
   );
 }
 

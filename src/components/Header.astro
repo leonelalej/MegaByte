@@ -7,76 +7,80 @@ import {
   buildWhatsAppSendUrl,
 } from '../data/brand';
 import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
+import ThemeToggle from './ThemeToggle';
 
 const whatsappHref = buildWhatsAppSendUrl(buildGeneralWhatsAppMessage());
 ---
 
 <header
   id="top"
-  class="sticky top-0 z-20 h-16 bg-surface-card/95 backdrop-blur-md border-b border-border-subtle"
+  class="sticky top-0 z-20 h-16 bg-surface-card border-b border-border-subtle"
 >
-  <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+  <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
     <a
       href="#top"
-      class="inline-flex items-center gap-2.5 min-w-0 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-brand-primary"
+      class="inline-flex items-center gap-2.5 min-h-11 min-w-0 shrink-0 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-brand-primary"
       aria-label={`${BRAND.legalDisplayName} — Inicio`}
     >
       <Image
         src={BRAND.logo}
         alt={BRAND.logoAlt}
-        width={40}
-        height={40}
+        width={36}
+        height={36}
         format="webp"
         quality={90}
         loading="eager"
-        class="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover shrink-0 ring-1 ring-brand-primary/15"
+        class="h-9 w-9 rounded-xl object-cover shrink-0 border border-border-subtle"
       />
-      <span class="min-w-0">
-        <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-text-primary leading-none truncate">
-          {BRAND.name}
-        </span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-text-muted leading-none mt-1 truncate">
-          <span class="mb-live-dot" aria-hidden="true" />
-          <span>{BRAND.location.mall.replace('C.C. ', '')} · {BRAND.location.city}</span>
-        </span>
+      <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-text-primary leading-none">
+        MEGA<span class="text-brand-primary">BYTE</span>
       </span>
     </a>
 
-    <nav aria-label="Navegación principal" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <a
-        href="#catalogo"
-        class="hidden sm:inline-flex items-center justify-center min-h-11 px-3 rounded-md text-sm font-semibold text-text-secondary hover:text-brand-primary hover:bg-surface-subtle transition-[color,background-color,transform] duration-150 active:scale-[0.97]"
-      >
-        Catálogo
-      </a>
+    <div class="hidden md:flex flex-1 max-w-sm mx-auto items-center">
+      <label for="header-search-input" class="sr-only">
+        Buscar laptops por modelo, marca o especificación
+      </label>
+      <div class="relative w-full">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="header-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Buscar laptop, marca o spec..."
+          class="w-full min-h-11 h-11 pl-10 pr-4 rounded-xl bg-surface-subtle border border-border-subtle text-sm text-text-primary placeholder:text-text-muted focus:bg-surface-card focus:border-brand-primary focus:outline-none transition-[background-color,border-color] duration-150"
+        />
+      </div>
+    </div>
 
-      <a
-        href="#como-comprar"
-        class="hidden md:inline-flex items-center justify-center min-h-11 px-3 rounded-md text-sm font-semibold text-text-secondary hover:text-brand-primary hover:bg-surface-subtle transition-[color,background-color,transform] duration-150 active:scale-[0.97]"
-      >
-        Cómo comprar
-      </a>
-
-      <a
-        href="#tienda-maracaibo"
-        class="hidden md:inline-flex items-center justify-center min-h-11 px-3 rounded-md text-sm font-semibold text-text-secondary hover:text-brand-primary hover:bg-surface-subtle transition-[color,background-color,transform] duration-150 active:scale-[0.97]"
-      >
-        Tienda
-      </a>
+    <div class="flex items-center gap-2 shrink-0">
+      <ThemeToggle client:idle />
 
       <a
         href={BRAND.instagram.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Seguir a ${BRAND.instagram.handle} en Instagram`}
-        class="group inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-2.5 lg:px-3 rounded-md border border-border-subtle bg-surface-card text-sm font-semibold text-text-primary hover:bg-surface-subtle hover:border-border-interactive transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]"
+        aria-label={`Instagram ${BRAND.instagram.handle}`}
+        class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-xl border border-border-subtle bg-surface-card hover:bg-surface-hover transition-colors duration-150 active:scale-[0.97]"
       >
         <InstagramIcon
           variant="gradient"
           gradientId="header-ig-grad"
           className="h-5 w-5 shrink-0"
         />
-        <span class="hidden xl:inline">{BRAND.instagram.handle}</span>
       </a>
 
       <a
@@ -84,11 +88,58 @@ const whatsappHref = buildWhatsAppSendUrl(buildGeneralWhatsAppMessage());
         target="_blank"
         rel="noopener noreferrer"
         aria-label={HEADER_COPY.primaryCtaAriaLabel}
-        class="mb-btn-whatsapp group pl-3.5 pr-4 text-sm shrink-0"
+        class="mb-btn-whatsapp group rounded-xl min-w-11 px-3 sm:px-4 text-sm shrink-0"
       >
-        <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0 mb-icon-nudge" />
-        <span>{HEADER_COPY.primaryCtaLabel}</span>
+        <WhatsAppIcon variant="mono" className="h-4 w-4 shrink-0" />
+        <span class="hidden sm:inline">{HEADER_COPY.primaryCtaLabel}</span>
       </a>
-    </nav>
+    </div>
   </div>
 </header>
+
+<script>
+  const searchInput = document.getElementById('header-search-input');
+
+  if (searchInput instanceof HTMLInputElement) {
+    const scrollToCatalog = () => {
+      const catalogSection = document.getElementById('catalogo');
+      if (!catalogSection) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      catalogSection.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    };
+
+    const emitSearch = (query: string) => {
+      window.dispatchEvent(new CustomEvent('megabyte:search', { detail: { query } }));
+    };
+
+    searchInput.addEventListener('input', () => {
+      emitSearch(searchInput.value);
+    });
+
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        emitSearch(searchInput.value);
+        scrollToCatalog();
+      }
+    });
+
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim().length > 0) {
+        scrollToCatalog();
+      }
+    });
+
+    window.addEventListener('megabyte:search-sync', (event) => {
+      if (!(event instanceof CustomEvent)) return;
+      const detail = event.detail as { query?: unknown } | null;
+      const nextQuery = typeof detail?.query === 'string' ? detail.query : '';
+      if (searchInput.value !== nextQuery) {
+        searchInput.value = nextQuery;
+      }
+    });
+  }
+</script>
